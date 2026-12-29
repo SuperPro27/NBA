@@ -1,0 +1,668 @@
+{
+  "site": "https://poke-holo.simey.me",
+  "shared": {
+    "grain": {
+      "url": "https://poke-holo.simey.me/img/grain.webp",
+      "filename": "grain.webp",
+      "bytes": 59244
+    },
+    "glitter": {
+      "url": "https://poke-holo.simey.me/img/glitter.png",
+      "filename": "glitter.png",
+      "bytes": 113310
+    }
+  },
+  "cards": {
+    "sm10_33": {
+      "group": 0,
+      "name": "Squirtle"
+    },
+    "sm115_7": {
+      "group": 0,
+      "name": "Charmander"
+    },
+    "sm35_1": {
+      "group": 0,
+      "name": "Bulbasaur"
+    },
+    "swsh12_127": {
+      "group": 1,
+      "name": "Togedemaru",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/masks/upscaled/127_foil_holo_reverse_2x.webp",
+        "filename": "swsh12_127_mask.webp",
+        "bytes": 61380
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/foils/upscaled/127_foil_holo_reverse_2x.webp",
+        "filename": "swsh12_127_foil.webp",
+        "bytes": 31874
+      }
+    },
+    "swsh12_85": {
+      "group": 1,
+      "name": "Dedenne",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/foils/upscaled/085_foil_holo_reverse_2x.webp",
+        "filename": "swsh12_85_foil.webp",
+        "bytes": 35388
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/masks/upscaled/085_foil_holo_reverse_2x.webp",
+        "filename": "swsh12_85_mask.webp",
+        "bytes": 68364
+      }
+    },
+    "swsh12_116": {
+      "group": 1,
+      "name": "Morpeko",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/foils/upscaled/116_foil_holo_reverse_2x.webp",
+        "filename": "swsh12_116_foil.webp",
+        "bytes": 36632
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/masks/upscaled/116_foil_holo_reverse_2x.webp",
+        "filename": "swsh12_116_mask.webp",
+        "bytes": 52954
+      }
+    },
+    "pgo_24": {
+      "group": 2,
+      "name": "Articuno",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/pgo/masks/upscaled/024_foil_holo_swholo_2x.webp",
+        "filename": "pgo_24_mask.webp",
+        "bytes": 30132
+      }
+    },
+    "pgo_29": {
+      "group": 2,
+      "name": "Zapdos",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/pgo/masks/upscaled/029_foil_holo_swholo_2x.webp",
+        "filename": "pgo_29_mask.webp",
+        "bytes": 29656
+      }
+    },
+    "pgo_12": {
+      "group": 2,
+      "name": "Moltres",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/pgo/masks/upscaled/012_foil_holo_swholo_2x.webp",
+        "filename": "pgo_12_mask.webp",
+        "bytes": 22190
+      }
+    },
+    "swshp_swsh012": {
+      "group": 3,
+      "name": "Morpeko",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swshp/masks/upscaled/012_foil_holo_cosmos_2x.webp",
+        "filename": "morpeko_012_mask.webp",
+        "bytes": 19706
+      }
+    },
+    "swsh45_60": {
+      "group": 3,
+      "name": "Professor's Research",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh45/masks/upscaled/060_foil_holo_cosmos_2x.webp",
+        "filename": "swsh45_60_mask.webp",
+        "bytes": 19894
+      }
+    },
+    "swshp_swsh127": {
+      "group": 3,
+      "name": "Eevee",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swshp/masks/upscaled/127_foil_holo_cosmos_2x.webp",
+        "filename": "swshp_swsh127_mask.webp",
+        "bytes": 20958
+      }
+    },
+    "swsh4_9": {
+      "group": 4,
+      "name": "Celebi",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh4/foils/upscaled/009_foil_etched_swsecret_2x.webp",
+        "filename": "swsh4_9_foil.webp",
+        "bytes": 52276
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh4/masks/upscaled/009_foil_etched_swsecret_2x.webp",
+        "filename": "swsh4_9_mask.webp",
+        "bytes": 134964
+      }
+    },
+    "swsh4_50": {
+      "group": 4,
+      "name": "Raikou",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh4/foils/upscaled/050_foil_etched_swsecret_2x.webp",
+        "filename": "swsh4_50_foil.webp",
+        "bytes": 39434
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh4/masks/upscaled/050_foil_etched_swsecret_2x.webp",
+        "filename": "swsh4_50_mask.webp",
+        "bytes": 140750
+      }
+    },
+    "swsh4_82": {
+      "group": 4,
+      "name": "Zacian",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh4/masks/upscaled/082_foil_etched_swsecret_2x.webp",
+        "filename": "swsh4_82_mask.webp",
+        "bytes": 124272
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh4/foils/upscaled/082_foil_etched_swsecret_2x.webp",
+        "filename": "swsh4_82_foil.webp",
+        "bytes": 39638
+      }
+    },
+    "pgo_11": {
+      "group": 5,
+      "name": "Radiant Charizard",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/pgo/foils/upscaled/011_foil_etched_radiantholo_2x.webp",
+        "filename": "pgo_11_foil.webp",
+        "bytes": 45894
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/pgo/masks/upscaled/011_foil_etched_radiantholo_2x.webp",
+        "filename": "pgo_11_mask.webp",
+        "bytes": 126184
+      }
+    },
+    "swsh12_59": {
+      "group": 5,
+      "name": "Radiant Alakazam",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/foils/upscaled/059_foil_etched_radiantholo_2x.webp",
+        "filename": "swsh12_59_foil.webp",
+        "bytes": 49718
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/masks/upscaled/059_foil_etched_radiantholo_2x.webp",
+        "filename": "swsh12_59_mask.webp",
+        "bytes": 132556
+      }
+    },
+    "swsh12_120": {
+      "group": 5,
+      "name": "Radiant Jirachi",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/masks/upscaled/120_foil_etched_radiantholo_2x.webp",
+        "filename": "swsh12_120_mask.webp",
+        "bytes": 131756
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/foils/upscaled/120_foil_etched_radiantholo_2x.webp",
+        "filename": "swsh12_120_foil.webp",
+        "bytes": 50360
+      }
+    },
+    "swsh11tg_tg03": {
+      "group": 6,
+      "name": "Charizard",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh11/masks/upscaled/tg03_foil_holo_rainbow_2x.webp",
+        "filename": "swsh11tg_tg03_mask.webp",
+        "bytes": 47892
+      }
+    },
+    "swsh11tg_tg05": {
+      "group": 6,
+      "name": "Pikachu",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh11/masks/upscaled/tg05_foil_holo_rainbow_2x.webp",
+        "filename": "swsh11tg_tg05_mask.webp",
+        "bytes": 51428
+      }
+    },
+    "swsh12tg_tg02": {
+      "group": 6,
+      "name": "Milotic",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/masks/upscaled/tg02_foil_holo_rainbow_2x.webp",
+        "filename": "swsh12tg_tg02_mask.webp",
+        "bytes": 86828
+      }
+    },
+    "swsh7_110": {
+      "group": 7,
+      "name": "Rayquaza V",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh7/masks/upscaled/110_foil_holo_sunpillar_2x.webp",
+        "filename": "swsh7_110_mask.webp",
+        "bytes": 80166
+      }
+    },
+    "swsh12_138": {
+      "group": 7,
+      "name": "Lugia V",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/masks/upscaled/138_foil_holo_sunpillar_2x.webp",
+        "filename": "swsh12_138_mask.webp",
+        "bytes": 63490
+      }
+    },
+    "pgo_49": {
+      "group": 7,
+      "name": "Dragonite V",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/pgo/masks/upscaled/049_foil_holo_sunpillar_2x.webp",
+        "filename": "pgo_49_mask.webp",
+        "bytes": 56992
+      }
+    },
+    "swsh8_250": {
+      "group": 8,
+      "name": "Mew V",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh8/foils/upscaled/250_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh8_250_foil.webp",
+        "bytes": 135040
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh8/masks/upscaled/250_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh8_250_mask.webp",
+        "bytes": 295876
+      }
+    },
+    "swsh3_183": {
+      "group": 8,
+      "name": "Scizor V",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh3/foils/upscaled/183_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh3_183_foil.webp",
+        "bytes": 135032
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh3/masks/upscaled/183_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh3_183_mask.webp",
+        "bytes": 313128
+      }
+    },
+    "swsh12_176": {
+      "group": 8,
+      "name": "Unown V",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/foils/upscaled/176_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh12_176_foil.webp",
+        "bytes": 99116
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/masks/upscaled/176_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh12_176_mask.webp",
+        "bytes": 285420
+      }
+    },
+    "swshp_swsh179": {
+      "group": 9,
+      "name": "Flareon V",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swshp/masks/upscaled/179_foil_etched_sunpillar_2x.webp",
+        "filename": "swshp_swsh179_mask.webp",
+        "bytes": 285570
+      }
+    },
+    "swshp_swsh181": {
+      "group": 9,
+      "name": "Vaporeon V",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swshp/masks/upscaled/181_foil_etched_sunpillar_2x.webp",
+        "filename": "swshp_swsh181_mask.webp",
+        "bytes": 262470
+      }
+    },
+    "swshp_swsh183": {
+      "group": 9,
+      "name": "Jolteon V",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swshp/masks/upscaled/183_foil_etched_sunpillar_2x.webp",
+        "filename": "swshp_swsh183_mask.webp",
+        "bytes": 310478
+      }
+    },
+    "swsh7_29": {
+      "group": 10,
+      "name": "Gyarados VMAX",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh7/masks/upscaled/029_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh7_29_mask.webp",
+        "bytes": 268896
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh7/foils/upscaled/029_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh7_29_foil.webp",
+        "bytes": 128204
+      }
+    },
+    "swsh45_51": {
+      "group": 10,
+      "name": "Ditto VMAX",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh45/foils/upscaled/051_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh45_51_foil.webp",
+        "bytes": 92148
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh45/masks/upscaled/051_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh45_51_mask.webp",
+        "bytes": 249296
+      }
+    },
+    "swsh9_29": {
+      "group": 10,
+      "name": "Kingler VMAX",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/foils/upscaled/029_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh9_29_foil.webp",
+        "bytes": 121012
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/masks/upscaled/029_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh9_29_mask.webp",
+        "bytes": 269306
+      }
+    },
+    "swsh8_270": {
+      "group": 11,
+      "name": "Espeon VMAX",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh8/masks/upscaled/270_foil_etched_swsecret_2x.webp",
+        "filename": "swsh8_270_mask.webp",
+        "bytes": 240038
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh8/foils/upscaled/270_foil_etched_swsecret_2x.webp",
+        "filename": "swsh8_270_foil.webp",
+        "bytes": 72962
+      }
+    },
+    "swsh8_271": {
+      "group": 11,
+      "name": "Gengar VMAX",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh8/foils/upscaled/271_foil_etched_swsecret_2x.webp",
+        "filename": "swsh8_271_foil.webp",
+        "bytes": 58478
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh8/masks/upscaled/271_foil_etched_swsecret_2x.webp",
+        "filename": "swsh8_271_mask.webp",
+        "bytes": 199876
+      }
+    },
+    "swsh7_215": {
+      "group": 11,
+      "name": "Umbreon VMAX",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh7/foils/upscaled/215_foil_etched_swsecret_2x.webp",
+        "filename": "swsh7_215_foil.webp",
+        "bytes": 124624
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh7/masks/upscaled/215_foil_etched_swsecret_2x.webp",
+        "filename": "swsh7_215_mask.webp",
+        "bytes": 310610
+      }
+    },
+    "pgo_31": {
+      "group": 12,
+      "name": "Mewtwo VSTAR",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/pgo/masks/upscaled/031_foil_etched_sunpillar_2x.webp",
+        "filename": "pgo_31_mask.webp",
+        "bytes": 180726
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/pgo/foils/upscaled/031_foil_etched_sunpillar_2x.webp",
+        "filename": "pgo_31_foil.webp",
+        "bytes": 68864
+      }
+    },
+    "swshp_swsh214": {
+      "group": 12,
+      "name": "Lucario VSTAR",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swshp/foils/upscaled/214_foil_etched_sunpillar_2x.webp",
+        "filename": "swshp_swsh214_foil.webp",
+        "bytes": 57586
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swshp/masks/upscaled/214_foil_etched_sunpillar_2x.webp",
+        "filename": "swshp_swsh214_mask.webp",
+        "bytes": 157600
+      }
+    },
+    "swsh9_18": {
+      "group": 12,
+      "name": "Charizard VSTAR",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/foils/upscaled/018_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh9_18_foil.webp",
+        "bytes": 59034
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/masks/upscaled/018_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh9_18_mask.webp",
+        "bytes": 176804
+      }
+    },
+    "swsh6_196": {
+      "group": 13,
+      "name": "Peonia",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh6/masks/upscaled/196_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh6_196_mask.webp",
+        "bytes": 290374
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh6/foils/upscaled/196_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh6_196_foil.webp",
+        "bytes": 108414
+      }
+    },
+    "swsh9_167": {
+      "group": 13,
+      "name": "Barry",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/foils/upscaled/167_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh9_167_foil.webp",
+        "bytes": 106630
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/masks/upscaled/167_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh9_167_mask.webp",
+        "bytes": 279770
+      }
+    },
+    "swsh1_200": {
+      "group": 13,
+      "name": "Marnie",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh1/foils/upscaled/200_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh1_200_foil.webp",
+        "bytes": 120248
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh1/masks/upscaled/200_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh1_200_mask.webp",
+        "bytes": 255018
+      }
+    },
+    "swsh4_188": {
+      "group": 14,
+      "name": "Pikachu VMAX",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh4/masks/upscaled/188_foil_etched_swsecret_2x.webp",
+        "filename": "swsh4_188_mask.webp",
+        "bytes": 264604
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh4/foils/upscaled/188_foil_etched_swsecret_2x.webp",
+        "filename": "swsh4_188_foil.webp",
+        "bytes": 105720
+      }
+    },
+    "swsh12_197": {
+      "group": 14,
+      "name": "Alolan Vulpix VSTAR",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/foils/upscaled/197_foil_etched_swsecret_2x.webp",
+        "filename": "swsh12_197_foil.webp",
+        "bytes": 113708
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh12/masks/upscaled/197_foil_etched_swsecret_2x.webp",
+        "filename": "swsh12_197_mask.webp",
+        "bytes": 280664
+      }
+    },
+    "swsh10_204": {
+      "group": 14,
+      "name": "Irida",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh10/foils/upscaled/204_foil_etched_swsecret_2x.webp",
+        "filename": "swsh10_204_foil.webp",
+        "bytes": 112566
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh10/masks/upscaled/204_foil_etched_swsecret_2x.webp",
+        "filename": "swsh10_204_mask.webp",
+        "bytes": 280332
+      }
+    },
+    "swsh2_209": {
+      "group": 15,
+      "name": "Twin Energy",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh2/masks/upscaled/209_foil_etched_swsecret_2x.webp",
+        "filename": "swsh2_209_mask.webp",
+        "bytes": 241250
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh2/foils/upscaled/209_foil_etched_swsecret_2x.webp",
+        "filename": "swsh2_209_foil.webp",
+        "bytes": 99450
+      }
+    },
+    "swsh9_186": {
+      "group": 15,
+      "name": "Ultra Ball",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/foils/upscaled/186_foil_etched_swsecret_2x.webp",
+        "filename": "swsh9_186_foil.webp",
+        "bytes": 139626
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/masks/upscaled/186_foil_etched_swsecret_2x.webp",
+        "filename": "swsh9_186_mask.webp",
+        "bytes": 309004
+      }
+    },
+    "swsh10_213": {
+      "group": 15,
+      "name": "Path to the Peak",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh10/foils/upscaled/213_foil_etched_swsecret_2x.webp",
+        "filename": "swsh10_213_foil.webp",
+        "bytes": 89288
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh10/masks/upscaled/213_foil_etched_swsecret_2x.webp",
+        "filename": "swsh10_213_mask.webp",
+        "bytes": 269716
+      }
+    },
+    "swsh9tg_tg16": {
+      "group": 16,
+      "name": "Mimikyu V",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/masks/upscaled/tg16_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh9tg_tg16_mask.webp",
+        "bytes": 172390
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/foils/upscaled/tg16_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh9tg_tg16_foil.webp",
+        "bytes": 49486
+      }
+    },
+    "swsh9tg_tg18": {
+      "group": 16,
+      "name": "Single Strike Urshifu V",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/foils/upscaled/tg18_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh9tg_tg18_foil.webp",
+        "bytes": 49938
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh9/masks/upscaled/tg18_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh9tg_tg18_mask.webp",
+        "bytes": 148824
+      }
+    },
+    "swsh11tg_tg16": {
+      "group": 16,
+      "name": "Pikachu V",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh11/foils/upscaled/tg16_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh11tg_tg16_foil.webp",
+        "bytes": 67772
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh11/masks/upscaled/tg16_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh11tg_tg16_mask.webp",
+        "bytes": 179086
+      }
+    },
+    "swsh45sv_sv093": {
+      "group": 17,
+      "name": "Minccino",
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh45/masks/upscaled/sv093_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh45sv_sv093_mask.webp",
+        "bytes": 114160
+      },
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh45/foils/upscaled/sv093_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh45sv_sv093_foil.webp",
+        "bytes": 47678
+      }
+    },
+    "swsh45sv_sv094": {
+      "group": 17,
+      "name": "Cinccino",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh45/foils/upscaled/sv094_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh45sv_sv094_foil.webp",
+        "bytes": 46338
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh45/masks/upscaled/sv094_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh45sv_sv094_mask.webp",
+        "bytes": 109146
+      }
+    },
+    "swsh45sv_sv110": {
+      "group": 17,
+      "name": "Lapras V",
+      "foil": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh45/foils/upscaled/sv110_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh45sv_sv110_foil.webp",
+        "bytes": 133526
+      },
+      "mask": {
+        "url": "https://poke-holo.b-cdn.net/foils/swsh45/masks/upscaled/sv110_foil_etched_sunpillar_2x.webp",
+        "filename": "swsh45sv_sv110_mask.webp",
+        "bytes": 299078
+      }
+    }
+  }
+}

@@ -1,0 +1,406 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/screens/settings_screen.gd" id="1_screen"]
+[ext_resource type="PackedScene" path="res://game/ui/components/settings_audio_channel.tscn" id="2_channel"]
+
+[ext_resource type="PackedScene" path="res://game/ui/components/collection_modal.tscn" id="3_language"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_Quality"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_Fps"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_Theme"]
+
+[node name="SettingsPage" type="Control"]
+top_level = true
+z_index = 65
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_force_pass_scroll_events = false
+script = ExtResource("1_screen")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Sheet" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1125.0
+offset_bottom = 2376.0
+
+[node name="Surface" type="Panel" parent="Sheet"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Sheet"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 166.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+scroll_deadzone = 12
+follow_focus = true
+
+[node name="Margins" type="MarginContainer" parent="Sheet/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 250
+
+[node name="Groups" type="VBoxContainer" parent="Sheet/Scroll/Margins"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="AudioTitle" type="Label" parent="Sheet/Scroll/Margins/Groups"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+vertical_alignment = 1
+text = "$settings.audio.title"
+
+[node name="AudioPanel" type="PanelContainer" parent="Sheet/Scroll/Margins/Groups"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Inset" type="MarginContainer" parent="Sheet/Scroll/Margins/Groups/AudioPanel"]
+layout_mode = 2
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_bottom = 52
+
+[node name="AudioGroups" type="VBoxContainer" parent="Sheet/Scroll/Margins/Groups/AudioPanel/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 46
+
+[node name="Music" parent="Sheet/Scroll/Margins/Groups/AudioPanel/Inset/AudioGroups" instance=ExtResource("2_channel")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SoundEffects" parent="Sheet/Scroll/Margins/Groups/AudioPanel/Inset/AudioGroups" instance=ExtResource("2_channel")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ActionRow" type="MarginContainer" parent="Sheet/Scroll/Margins/Groups/AudioPanel/Inset/AudioGroups"]
+layout_mode = 2
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_top = -12
+
+[node name="ResetAudio" type="Button" parent="Sheet/Scroll/Margins/Groups/AudioPanel/Inset/AudioGroups/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(528, 84)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "$settings.audio.reset_label"
+
+[node name="SectionGap" type="Control" parent="Sheet/Scroll/Margins/Groups"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SystemTitle" type="Label" parent="Sheet/Scroll/Margins/Groups"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+vertical_alignment = 1
+text = "$settings.system.title"
+
+[node name="SystemPanel" type="PanelContainer" parent="Sheet/Scroll/Margins/Groups"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SystemRows" type="VBoxContainer" parent="Sheet/Scroll/Margins/Groups/SystemPanel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="QualityTitle" type="Label" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "$settings.display.quality"
+vertical_alignment = 1
+
+[node name="QualityRule" type="TextureRect" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="QualityChoices" type="VBoxContainer" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="QualityLow" type="Button" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows/QualityChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_Quality")
+text = "$settings.display.low"
+
+[node name="QualityMedium" type="Button" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows/QualityChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_Quality")
+text = "$settings.display.medium"
+
+[node name="QualityHigh" type="Button" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows/QualityChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_Quality")
+text = "$settings.display.high"
+
+[node name="FpsGap" type="Control" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FpsTitle" type="Label" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "$settings.display.fps"
+vertical_alignment = 1
+
+[node name="FpsRule" type="TextureRect" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="FpsChoices" type="HBoxContainer" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="Fps30" type="Button" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows/FpsChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_Fps")
+text = "$settings.display.limit"
+
+[node name="Fps60" type="Button" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows/FpsChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_Fps")
+text = "$settings.display.limit"
+
+[node name="NoteGap" type="Control" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FpsNote" type="Label" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+theme_override_constants/line_spacing = 8
+text = "$settings.display.explain"
+autowrap_mode = 3
+
+[node name="HapticsGap" type="Control" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HapticsTitle" type="Label" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "$settings.system.haptics"
+vertical_alignment = 1
+
+[node name="HapticsRule" type="TextureRect" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="HapticsRow" type="HBoxContainer" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="HapticsLabel" type="Label" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows/HapticsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "$settings.system.touch"
+vertical_alignment = 1
+
+[node name="Vibration" type="CheckButton" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows/HapticsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(184, 100)
+layout_mode = 2
+flat = true
+
+[node name="LanguageGap" type="Control" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LanguageTitle" type="Label" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "$settings.system.language"
+vertical_alignment = 1
+
+[node name="LanguageRule" type="TextureRect" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Language" type="Button" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+text = "$settings.system.chinese"
+
+[node name="LanguageNoteGap" type="Control" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LanguageNote" type="Label" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+theme_override_constants/line_spacing = 8
+text = "$settings.system.language_note"
+autowrap_mode = 3
+
+[node name="ThemeGap" type="Control" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ThemeTitle" type="Label" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "$settings.system.theme"
+vertical_alignment = 1
+
+[node name="ThemeRule" type="TextureRect" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ThemeChoices" type="HBoxContainer" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="LightTheme" type="Button" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows/ThemeChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_Theme")
+text = "$settings.theme.light"
+
+[node name="DarkTheme" type="Button" parent="Sheet/Scroll/Margins/Groups/SystemPanel/SystemRows/ThemeChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_Theme")
+text = "$settings.theme.dark"
+
+[node name="ScrollHint" type="Panel" parent="Sheet"]
+layout_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Header" type="Panel" parent="Sheet"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 166.0
+mouse_default_cursor_shape = 6
+
+[node name="SettingsTitle" type="Label" parent="Sheet/Header"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 22.0
+mouse_filter = 2
+theme_type_variation = &"PageTitle"
+theme_override_font_sizes/font_size = 52
+text = "$main.nav.settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Grip" type="Panel" parent="Sheet/Header"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -66.0
+offset_right = 66.0
+offset_top = 12.0
+offset_bottom = 23.0
+mouse_filter = 2
+
+[node name="FooterFade" type="TextureRect" parent="Sheet"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -196.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Back" type="Button" parent="Sheet"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 132)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -184.0
+offset_right = 66.0
+offset_bottom = -52.0
+mouse_default_cursor_shape = 2
+
+[node name="LanguagePicker" parent="." instance=ExtResource("3_language")]
+unique_name_in_owner = true
+layout_mode = 1

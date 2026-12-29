@@ -1,0 +1,166 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/components/collection_progress_panel.gd" id="1"]
+
+[sub_resource type="Gradient" id="Gradient_award"]
+offsets = PackedFloat32Array(0, 0.28, 0.5, 0.72, 1)
+colors = PackedColorArray(0.73, 0.72, 0.97, 1, 0.52, 0.8, 0.98, 1, 0.49, 0.84, 0.98, 1, 0.52, 0.8, 0.98, 1, 0.73, 0.72, 0.97, 1)
+
+[sub_resource type="GradientTexture2D" id="Texture_award"]
+gradient = SubResource("Gradient_award")
+width = 256
+height = 8
+fill_to = Vector2(1, 0)
+
+[sub_resource type="StyleBoxFlat" id="Style_award_shadow"]
+bg_color = Color(0.33, 0.56, 0.86, 1)
+shadow_color = Color(0.2, 0.36, 0.67, 0.25)
+shadow_size = 25
+shadow_offset = Vector2(0, 12)
+
+[node name="CollectionProgressPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Shade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.04, 0.1, 0.15, 0.54)
+
+[node name="ProgressSheet" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 0
+
+[node name="Insets" type="MarginContainer" parent="ProgressSheet"]
+layout_mode = 2
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_top = 31
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 32
+
+[node name="Content" type="VBoxContainer" parent="ProgressSheet/Insets"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="AwardRibbon" type="Control" parent="ProgressSheet/Insets/Content"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 146)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Left" type="Control" parent="ProgressSheet/Insets/Content/AwardRibbon"]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 0.0
+mouse_filter = 2
+
+[node name="Tail" type="Polygon2D" parent="ProgressSheet/Insets/Content/AwardRibbon/Left"]
+scale = Vector2(1, 1)
+polygon = PackedVector2Array(-54, 58, 42, 58, 42, 172, -54, 172, -37, 115)
+vertex_colors = PackedColorArray(0.99, 0.77, 0.87, 1, 0.49, 0.47, 0.79, 1, 0.65, 0.6, 0.91, 1, 0.99, 0.77, 0.87, 1, 0.94, 0.72, 0.88, 1)
+
+[node name="Fold" type="Polygon2D" parent="ProgressSheet/Insets/Content/AwardRibbon/Left"]
+scale = Vector2(1, 1)
+color = Color(0.42, 0.44, 0.74, 1)
+polygon = PackedVector2Array(0, 116, 42, 116, 42, 172)
+
+[node name="Right" type="Control" parent="ProgressSheet/Insets/Content/AwardRibbon"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+mouse_filter = 2
+
+[node name="Tail" type="Polygon2D" parent="ProgressSheet/Insets/Content/AwardRibbon/Right"]
+scale = Vector2(-1, 1)
+polygon = PackedVector2Array(-54, 58, 42, 58, 42, 172, -54, 172, -37, 115)
+vertex_colors = PackedColorArray(0.99, 0.77, 0.87, 1, 0.49, 0.47, 0.79, 1, 0.65, 0.6, 0.91, 1, 0.99, 0.77, 0.87, 1, 0.94, 0.72, 0.88, 1)
+
+[node name="Fold" type="Polygon2D" parent="ProgressSheet/Insets/Content/AwardRibbon/Right"]
+scale = Vector2(-1, 1)
+color = Color(0.42, 0.44, 0.74, 1)
+polygon = PackedVector2Array(0, 116, 42, 116, 42, 172)
+
+[node name="Band" type="Panel" parent="ProgressSheet/Insets/Content/AwardRibbon"]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_award_shadow")
+
+[node name="Surface" type="TextureRect" parent="ProgressSheet/Insets/Content/AwardRibbon/Band"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("Texture_award")
+expand_mode = 1
+
+[node name="AwardHeading" type="Label" parent="ProgressSheet/Insets/Content/AwardRibbon/Band"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"PageTitle"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.25, 0.42, 0.65)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 52
+text = "$collection.progress.awards"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="SheetHeader" type="HBoxContainer" parent="ProgressSheet/Insets/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SheetTitle" type="Label" parent="ProgressSheet/Insets/Content/SheetHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 52
+text = "$collection.progress.title"
+text_overrun_behavior = 3
+
+[node name="SeriesOverview" type="Button" parent="ProgressSheet/Insets/Content/SheetHeader"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(158, 77)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "$collection.progress.overview"
+
+[node name="ProgressScroll" type="ScrollContainer" parent="ProgressSheet/Insets/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+scroll_deadzone = 18
+follow_focus = true
+
+[node name="ProgressItems" type="VBoxContainer" parent="ProgressSheet/Insets/Content/ProgressScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="ProgressDone" type="Button" parent="ProgressSheet/Insets/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 95)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "$collection.progress.done"

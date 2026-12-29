@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="224" viewBox="608 336 96 224">
+  <!-- Original lock isolated from the brow, lashes and hoop. -->
+  <defs>
+    <linearGradient id="ink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#161b1b"/>
+      <stop offset="0.44" stop-color="#202422"/>
+      <stop offset="0.61" stop-color="#111410"/>
+      <stop offset="0.84" stop-color="#202119"/>
+      <stop offset="1" stop-color="#161412"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ink)" stroke="#100f0d" stroke-width="1.1" stroke-linejoin="round"
+    d="M625.5 350 C627 387 630.7 423 637.9 459
+       C646 503 657.4 546 688 548.5
+       C662 538 654 503 645 459
+       C638.6 417 637 386 635.1 350 Z"/>
+  <path fill="#284147" opacity=".58" d="M627 357 C629 399 636 421 637 441 Q634 402 627 357"/>
+</svg>

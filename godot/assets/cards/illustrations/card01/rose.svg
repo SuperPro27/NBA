@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200">
+  <!-- Strapless shoulder, scalloped band and waist, behind the raised arm. -->
+  <path fill="black" d="M0 804L49 803L50 776 Q100 701 136 650
+      Q209 553 290 530 Q343 537 365 578 L311 622
+      L240 652 Q252 682 280 708 L310 718 Q332 774 385 876
+      L383 883 Q371 908 316 908 Q299 952 267 995
+      L260 1059 H0Z"/>
+  <!-- Red channel selects the embroidered fabric independently of skin. -->
+  <path fill="white" d="M0 805 L52 803 Q105 800 151 782
+    Q194 769 228 799 Q248 774 282 780 Q314 758 336 786
+    L375 877 Q363 894 313 906 L297 942 Q132 948 0 907Z"/>
+</svg>

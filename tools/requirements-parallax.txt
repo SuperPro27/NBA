@@ -1,0 +1,9 @@
+# 卡牌分层视差拆图工具依赖
+pillow>=10.0.0
+numpy>=1.26.0
+opencv-python-headless>=4.9.0
+google-genai>=1.0.0
+
+# 可选：高精度本地 AI 抠图 (离线替代方案)
+# rembg>=2.0.50
+# onnxruntime>=1.17.0

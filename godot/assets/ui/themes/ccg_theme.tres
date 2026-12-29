@@ -1,0 +1,366 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/atlases/ccg_control_symbols.png" id="1_symbols"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlases/ccg_surfaces.png" id="2_surfaces"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/noto_sans_sc_variable.ttf" id="3_font"]
+
+[sub_resource type="FontVariation" id="FontVariation_heading_fallback"]
+base_font = ExtResource("3_font")
+variation_opentype = {2003265652: 600.0}
+
+[sub_resource type="FontVariation" id="FontVariation_body_fallback"]
+base_font = ExtResource("3_font")
+variation_opentype = {2003265652: 400.0}
+
+[sub_resource type="SystemFont" id="SystemFont_heading"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Noto Sans CJK SC", "Noto Sans SC")
+font_weight = 600
+fallbacks = Array[Font]([SubResource("FontVariation_heading_fallback")])
+
+[sub_resource type="SystemFont" id="SystemFont_body"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Noto Sans CJK SC", "Noto Sans SC")
+font_weight = 400
+fallbacks = Array[Font]([SubResource("FontVariation_body_fallback")])
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arrow"]
+atlas = ExtResource("1_symbols")
+region = Rect2(208, 16, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unchecked"]
+atlas = ExtResource("1_symbols")
+region = Rect2(272, 16, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_checked"]
+atlas = ExtResource("1_symbols")
+region = Rect2(336, 16, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_panel"]
+atlas = ExtResource("2_surfaces")
+region = Rect2(0, 0, 256, 224)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_panel"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+texture = SubResource("AtlasTexture_panel")
+texture_margin_left = 83.0
+texture_margin_top = 71.0
+texture_margin_right = 87.0
+texture_margin_bottom = 97.0
+expand_margin_left = 34.0
+expand_margin_top = 22.0
+expand_margin_right = 38.0
+expand_margin_bottom = 48.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stage"]
+atlas = ExtResource("2_surfaces")
+region = Rect2(256, 0, 256, 224)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_stage"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 24.0
+texture = SubResource("AtlasTexture_stage")
+texture_margin_left = 83.0
+texture_margin_top = 71.0
+texture_margin_right = 87.0
+texture_margin_bottom = 97.0
+expand_margin_left = 34.0
+expand_margin_top = 22.0
+expand_margin_right = 38.0
+expand_margin_bottom = 48.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_button"]
+atlas = ExtResource("2_surfaces")
+region = Rect2(512, 0, 256, 224)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_button"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+texture = SubResource("AtlasTexture_button")
+texture_margin_left = 83.0
+texture_margin_top = 71.0
+texture_margin_right = 87.0
+texture_margin_bottom = 97.0
+expand_margin_left = 34.0
+expand_margin_top = 22.0
+expand_margin_right = 38.0
+expand_margin_bottom = 48.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hover"]
+atlas = ExtResource("2_surfaces")
+region = Rect2(0, 224, 256, 224)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_hover"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+texture = SubResource("AtlasTexture_hover")
+texture_margin_left = 83.0
+texture_margin_top = 71.0
+texture_margin_right = 87.0
+texture_margin_bottom = 97.0
+expand_margin_left = 34.0
+expand_margin_top = 22.0
+expand_margin_right = 38.0
+expand_margin_bottom = 48.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pressed"]
+atlas = ExtResource("2_surfaces")
+region = Rect2(256, 224, 256, 224)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_pressed"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+texture = SubResource("AtlasTexture_pressed")
+texture_margin_left = 83.0
+texture_margin_top = 71.0
+texture_margin_right = 87.0
+texture_margin_bottom = 97.0
+expand_margin_left = 34.0
+expand_margin_top = 22.0
+expand_margin_right = 38.0
+expand_margin_bottom = 48.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_disabled"]
+atlas = ExtResource("2_surfaces")
+region = Rect2(512, 224, 256, 224)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_disabled"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+texture = SubResource("AtlasTexture_disabled")
+texture_margin_left = 83.0
+texture_margin_top = 71.0
+texture_margin_right = 87.0
+texture_margin_bottom = 97.0
+expand_margin_left = 34.0
+expand_margin_top = 22.0
+expand_margin_right = 38.0
+expand_margin_bottom = 48.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_focus"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.592157, 0.756863, 0.788235, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_left = 26
+corner_radius_bottom_right = 26
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_active_mode"]
+atlas = ExtResource("2_surfaces")
+region = Rect2(0, 448, 256, 224)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_active_mode"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+texture = SubResource("AtlasTexture_active_mode")
+texture_margin_left = 83.0
+texture_margin_top = 71.0
+texture_margin_right = 87.0
+texture_margin_bottom = 97.0
+expand_margin_left = 34.0
+expand_margin_top = 22.0
+expand_margin_right = 38.0
+expand_margin_bottom = 48.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_selector"]
+atlas = ExtResource("2_surfaces")
+region = Rect2(256, 448, 256, 224)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_selector"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+texture = SubResource("AtlasTexture_selector")
+texture_margin_left = 83.0
+texture_margin_top = 71.0
+texture_margin_right = 87.0
+texture_margin_bottom = 97.0
+expand_margin_left = 34.0
+expand_margin_top = 22.0
+expand_margin_right = 38.0
+expand_margin_bottom = 48.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nav_current"]
+atlas = ExtResource("2_surfaces")
+region = Rect2(512, 448, 256, 224)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_nav_current"]
+content_margin_left = 10.0
+content_margin_top = 9.0
+content_margin_right = 10.0
+content_margin_bottom = 9.0
+texture = SubResource("AtlasTexture_nav_current")
+texture_margin_left = 83.0
+texture_margin_top = 71.0
+texture_margin_right = 87.0
+texture_margin_bottom = 97.0
+expand_margin_left = 34.0
+expand_margin_top = 22.0
+expand_margin_right = 38.0
+expand_margin_bottom = 48.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_menu_hover"]
+bg_color = Color(0.239216, 0.321569, 0.345098, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_menu_panel"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(0.290196, 0.305882, 0.32549, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.34902, 0.368627, 0.396078, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_left = 30
+corner_radius_bottom_right = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_sample_tray"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.215686, 0.227451, 0.247059, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.27451, 0.290196, 0.317647, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_left = 28
+corner_radius_bottom_right = 28
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_sample_idle"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_field_caption"]
+content_margin_left = 18.0
+content_margin_right = 18.0
+
+[resource]
+default_font = SubResource("SystemFont_body")
+default_font_size = 38
+ActiveLayerSelector/base_type = &"OptionButton"
+ActiveLayerSelector/colors/font_color = Color(0.986, 0.998, 1, 1)
+ActiveLayerSelector/colors/font_focus_color = Color(0.986, 0.998, 1, 1)
+ActiveLayerSelector/colors/font_hover_color = Color(0.986, 0.998, 1, 1)
+ActiveLayerSelector/colors/font_hover_pressed_color = Color(0.986, 0.998, 1, 1)
+ActiveLayerSelector/colors/font_pressed_color = Color(0.986, 0.998, 1, 1)
+ActiveLayerSelector/styles/hover = SubResource("StyleBox_active_mode")
+ActiveLayerSelector/styles/hover_mirrored = SubResource("StyleBox_active_mode")
+ActiveLayerSelector/styles/normal = SubResource("StyleBox_active_mode")
+ActiveLayerSelector/styles/normal_mirrored = SubResource("StyleBox_active_mode")
+ActiveLayerSelector/styles/pressed = SubResource("StyleBox_active_mode")
+ActiveLayerSelector/styles/pressed_mirrored = SubResource("StyleBox_active_mode")
+Button/colors/font_color = Color(0.937255, 0.952941, 0.964706, 1)
+Button/colors/font_disabled_color = Color(0.674510, 0.725490, 0.764706, 1)
+Button/colors/font_focus_color = Color(0.937255, 0.952941, 0.964706, 1)
+Button/colors/font_hover_color = Color(0.964706, 0.980392, 0.988235, 1)
+Button/colors/font_hover_pressed_color = Color(0.882353, 0.972549, 0.960784, 1)
+Button/colors/font_pressed_color = Color(0.882353, 0.972549, 0.960784, 1)
+Button/styles/disabled = SubResource("StyleBox_disabled")
+Button/styles/focus = SubResource("StyleBox_focus")
+Button/styles/hover = SubResource("StyleBox_hover")
+Button/styles/normal = SubResource("StyleBox_button")
+Button/styles/pressed = SubResource("StyleBox_pressed")
+FieldCaption/base_type = &"SecondaryLabel"
+FieldCaption/styles/normal = SubResource("StyleBox_field_caption")
+HBoxContainer/constants/separation = 16
+Label/colors/font_color = Color(0.901961, 0.913725, 0.92549, 1)
+NavLabel/base_type = &"Label"
+NavLabel/colors/font_color = Color(0.698039, 0.737255, 0.772549, 1)
+NavLabel/font_sizes/font_size = 36
+NavCurrentLabel/base_type = &"NavLabel"
+NavCurrentLabel/colors/font_color = Color(0.788235, 0.882353, 0.882353, 1)
+NavCurrentLabel/fonts/font = SubResource("SystemFont_heading")
+NavCurrentPanel/base_type = &"PanelContainer"
+NavCurrentPanel/styles/panel = SubResource("StyleBox_nav_current")
+OptionButton/colors/font_color = Color(0.937255, 0.952941, 0.964706, 1)
+OptionButton/colors/font_disabled_color = Color(0.674510, 0.725490, 0.764706, 1)
+OptionButton/colors/font_focus_color = Color(0.937255, 0.952941, 0.964706, 1)
+OptionButton/colors/font_hover_color = Color(0.964706, 0.980392, 0.988235, 1)
+OptionButton/colors/font_hover_pressed_color = Color(0.882353, 0.972549, 0.960784, 1)
+OptionButton/colors/font_pressed_color = Color(0.882353, 0.972549, 0.960784, 1)
+OptionButton/constants/arrow_margin = 14
+OptionButton/constants/modulate_arrow = 1
+OptionButton/icons/arrow = SubResource("AtlasTexture_arrow")
+OptionButton/styles/disabled = SubResource("StyleBox_disabled")
+OptionButton/styles/disabled_mirrored = SubResource("StyleBox_disabled")
+OptionButton/styles/focus = SubResource("StyleBox_focus")
+OptionButton/styles/hover = SubResource("StyleBox_hover")
+OptionButton/styles/hover_mirrored = SubResource("StyleBox_hover")
+OptionButton/styles/normal = SubResource("StyleBox_selector")
+OptionButton/styles/normal_mirrored = SubResource("StyleBox_selector")
+OptionButton/styles/pressed = SubResource("StyleBox_pressed")
+OptionButton/styles/pressed_mirrored = SubResource("StyleBox_pressed")
+PageTitle/base_type = &"Label"
+PageTitle/colors/font_color = Color(0.945098, 0.952941, 0.960784, 1)
+PageTitle/font_sizes/font_size = 66
+PageTitle/fonts/font = SubResource("SystemFont_heading")
+PanelContainer/styles/panel = SubResource("StyleBox_panel")
+PopupMenu/colors/font_color = Color(0.886275, 0.905882, 0.92549, 1)
+PopupMenu/colors/font_disabled_color = Color(0.698039, 0.729412, 0.756863, 1)
+PopupMenu/colors/font_hover_color = Color(0.882353, 0.972549, 0.960784, 1)
+PopupMenu/constants/h_separation = 15
+PopupMenu/constants/item_end_padding = 14
+PopupMenu/constants/item_start_padding = 14
+PopupMenu/constants/v_separation = 68
+PopupMenu/icons/radio_checked = SubResource("AtlasTexture_checked")
+PopupMenu/icons/radio_unchecked = SubResource("AtlasTexture_unchecked")
+PopupMenu/styles/hover = SubResource("StyleBox_menu_hover")
+PopupMenu/styles/panel = SubResource("StyleBox_menu_panel")
+PreviewStage/base_type = &"PanelContainer"
+PreviewStage/styles/panel = SubResource("StyleBox_stage")
+SampleButton/base_type = &"Button"
+SampleButton/colors/font_color = Color(0.803922, 0.831373, 0.858824, 1)
+SampleButton/font_sizes/font_size = 32
+SampleButton/styles/normal = SubResource("StyleBox_sample_idle")
+SampleTray/base_type = &"PanelContainer"
+SampleTray/styles/panel = SubResource("StyleBox_sample_tray")
+SecondaryLabel/base_type = &"Label"
+SecondaryLabel/colors/font_color = Color(0.717647, 0.756863, 0.8, 1)
+SecondaryLabel/font_sizes/font_size = 34
+StageHint/base_type = &"SecondaryLabel"
+StageHint/colors/font_color = Color(0.705882, 0.74902, 0.788235, 1)
+VBoxContainer/constants/separation = 24

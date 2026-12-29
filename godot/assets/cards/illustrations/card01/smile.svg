@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200">
+  <!-- Only the eyelids, cheeks and mouths change. Keep both profiles on the base. -->
+  <g fill="black">
+    <path d="M440 379 H530 V429 L510 470 L490 464 L440 457Z"/>
+    <path d="M484 452 L522 454 L533 487 L533 506 H484Z"/>
+    <path d="M550 466 L577 406 L656 422 L661 500 L574 510 L546 491Z"/>
+    <path d="M544 497 L587 494 L591 520 L559 532 L543 520Z"/>
+  </g>
+  <!-- Under the separately animated forelock, carry the closed eyelash to its tip. -->
+  <path fill="white" d="M631 454 Q641 458 653 451 Q650 456 643 458
+    L648 460 Q643 461 637 459 L641 465 L633 460 L630 461Z"/>
+</svg>

@@ -1,0 +1,278 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/screens/card_editor_screen.gd" id="1_editor"]
+[ext_resource type="PackedScene" path="res://game/cards/card_preview.tscn" id="2_preview"]
+
+[node name="CardEditorScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_editor")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.086, 0.098, 0.125, 1)
+
+[node name="RootLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="PanelContainer" parent="RootLayout"]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="RootLayout/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="RootLayout/TopBar/TopRow"]
+layout_mode = 2
+text = "Prismwright · CCG 卡牌编辑器"
+
+[node name="VSep1" type="VSeparator" parent="RootLayout/TopBar/TopRow"]
+layout_mode = 2
+
+[node name="SavePackBtn" type="Button" parent="RootLayout/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "保存系列"
+
+[node name="LoadPackBtn" type="Button" parent="RootLayout/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "打开系列"
+
+[node name="ImportParallaxBtn" type="Button" parent="RootLayout/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "导入视差目录"
+
+[node name="Spacer" type="Control" parent="RootLayout/TopBar/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RenderModeOpt" type="OptionButton" parent="RootLayout/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FrontBtn" type="Button" parent="RootLayout/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "正面"
+
+[node name="BackBtn" type="Button" parent="RootLayout/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "背面"
+
+[node name="AutoSpinCheck" type="CheckButton" parent="RootLayout/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "自动运镜"
+
+[node name="ZoomLabel" type="Label" parent="RootLayout/TopBar/TopRow"]
+layout_mode = 2
+text = "缩放"
+
+[node name="ZoomSlider" type="HSlider" parent="RootLayout/TopBar/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.5
+max_value = 1.6
+step = 0.05
+value = 1.0
+
+[node name="VSep2" type="VSeparator" parent="RootLayout/TopBar/TopRow"]
+layout_mode = 2
+
+[node name="ExportPngBtn" type="Button" parent="RootLayout/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "导出 PNG"
+
+[node name="ExportSeqBtn" type="Button" parent="RootLayout/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "导出旋转序列帧"
+
+[node name="Columns" type="HSplitContainer" parent="RootLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+split_offset = 260
+
+[node name="LeftPanel" type="PanelContainer" parent="RootLayout/Columns"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+
+[node name="LeftVBox" type="VBoxContainer" parent="RootLayout/Columns/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CardHeader" type="HBoxContainer" parent="RootLayout/Columns/LeftPanel/LeftVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootLayout/Columns/LeftPanel/LeftVBox/CardHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "系列卡牌"
+
+[node name="AddCardBtn" type="Button" parent="RootLayout/Columns/LeftPanel/LeftVBox/CardHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 添加卡"
+
+[node name="DelCardBtn" type="Button" parent="RootLayout/Columns/LeftPanel/LeftVBox/CardHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "删除"
+
+[node name="CardList" type="ItemList" parent="RootLayout/Columns/LeftPanel/LeftVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RarityRow" type="HBoxContainer" parent="RootLayout/Columns/LeftPanel/LeftVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootLayout/Columns/LeftPanel/LeftVBox/RarityRow"]
+layout_mode = 2
+text = "稀有度"
+
+[node name="RarityOpt" type="OptionButton" parent="RootLayout/Columns/LeftPanel/LeftVBox/RarityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FrameRow" type="HBoxContainer" parent="RootLayout/Columns/LeftPanel/LeftVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootLayout/Columns/LeftPanel/LeftVBox/FrameRow"]
+layout_mode = 2
+text = "卡牌边框"
+
+[node name="FrameOpt" type="OptionButton" parent="RootLayout/Columns/LeftPanel/LeftVBox/FrameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "仅切换当前卡的印刷底框，保留人物图层和效果。"
+
+[node name="HSep" type="HSeparator" parent="RootLayout/Columns/LeftPanel/LeftVBox"]
+layout_mode = 2
+
+[node name="LayerHeader" type="HBoxContainer" parent="RootLayout/Columns/LeftPanel/LeftVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootLayout/Columns/LeftPanel/LeftVBox/LayerHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "图层"
+
+[node name="AddTextLayerBtn" type="Button" parent="RootLayout/Columns/LeftPanel/LeftVBox/LayerHeader"]
+unique_name_in_owner = true
+tooltip_text = "添加文字图层"
+layout_mode = 2
+text = "T"
+
+[node name="AddLayerBtn" type="Button" parent="RootLayout/Columns/LeftPanel/LeftVBox/LayerHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 图层"
+
+[node name="ToggleLayerVisBtn" type="Button" parent="RootLayout/Columns/LeftPanel/LeftVBox/LayerHeader"]
+unique_name_in_owner = true
+tooltip_text = "显示/隐藏选中图层"
+layout_mode = 2
+text = "👁"
+
+[node name="LayerUpBtn" type="Button" parent="RootLayout/Columns/LeftPanel/LeftVBox/LayerHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "↑"
+
+[node name="LayerDownBtn" type="Button" parent="RootLayout/Columns/LeftPanel/LeftVBox/LayerHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "↓"
+
+[node name="DelLayerBtn" type="Button" parent="RootLayout/Columns/LeftPanel/LeftVBox/LayerHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "删"
+
+[node name="LayerScroll" type="ScrollContainer" parent="RootLayout/Columns/LeftPanel/LeftVBox"]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LayerRows" type="VBoxContainer" parent="RootLayout/Columns/LeftPanel/LeftVBox/LayerScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="CenterAndRight" type="HSplitContainer" parent="RootLayout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+split_offset = 760
+
+[node name="CenterStage" type="PanelContainer" parent="RootLayout/Columns/CenterAndRight"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Checkerboard" type="TextureRect" parent="RootLayout/Columns/CenterAndRight/CenterStage"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1
+
+[node name="EditorCardView" type="TextureRect" parent="RootLayout/Columns/CenterAndRight/CenterStage"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FoilAspect" type="AspectRatioContainer" parent="RootLayout/Columns/CenterAndRight/CenterStage"]
+layout_mode = 2
+mouse_filter = 2
+ratio = 0.7159091
+
+[node name="FoilCardPreview" parent="RootLayout/Columns/CenterAndRight/CenterStage/FoilAspect" instance=ExtResource("2_preview")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="RightScroll" type="ScrollContainer" parent="RootLayout/Columns/CenterAndRight"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="InspectorBox" type="VBoxContainer" parent="RootLayout/Columns/CenterAndRight/RightScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="StatusLabel" type="Label" parent="RootLayout"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "就绪 · 鼠标左键拖拽画布可 3D 旋转卡牌，右侧可实时叠加闪卡/渐变/网格/莫尔纹/光泽效果。"

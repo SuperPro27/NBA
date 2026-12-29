@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="240" viewBox="668 448 160 240">
+  <!-- The cheek, ear, rear bob and neck behind the right lock. -->
+  <defs>
+    <linearGradient id="cheek" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#eba898"/>
+      <stop offset=".25" stop-color="#e7a590"/>
+      <stop offset=".64" stop-color="#e7b4a1"/>
+    </linearGradient>
+    <clipPath id="repair">
+      <path d="M762 450 L822 450 Q818 475 811 500 L807 524
+        L793 549 L791 561 Q780 597 756 630 L744 644 L741 649
+        L709 680 H674 V622 L701 628 L730 605 L747 560
+        Q759 528 762 450 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#repair)">
+    <!-- Keep the blue backing inside the jaw and neck. SVG clipping is
+         applied per path, so overlaps at the feathered edge would leak blue. -->
+    <path fill="#103e69" d="M787 448 H828 V631 H733 L734 593 L752 554 Z"/>
+    <path fill="#2579eb" d="M737 624 L828 557 V643 H741 Z"/>
+    <path fill="#0f111b" d="M740 637 Q755 625 762 612 Q757 626 745 638 Z"/>
+    <g stroke="#180d0b" stroke-width="1.8" stroke-linejoin="round">
+      <path fill="#e7b4a1" d="M667 543 L766 555 Q717 591 748 650 L748 689 H667 Z"/>
+      <path fill="#e6b4a1" d="M774 511 Q805 478 826 472 V550
+        Q789 570 776 536 Z"/>
+      <path fill="#c98870" d="M786 523 Q802 495 817 493 Q804 516 816 524
+        Q807 538 786 523 Z"/>
+      <path fill="url(#cheek)" d="M726 441 H812 Q802 534 746 569 L717 577 Z"/>
+    </g>
+  </g>
+</svg>

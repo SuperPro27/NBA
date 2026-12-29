@@ -1,0 +1,262 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/screens/collection_showcase_screen.gd" id="1_screen"]
+[ext_resource type="Texture2D" path="res://assets/ui/openpack/pack.webp" id="2_placeholder"]
+[ext_resource type="PackedScene" path="res://game/ui/components/collection_modal.tscn" id="3_modal"]
+
+[node name="CollectionShowcaseScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_screen")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.23, 1)
+
+[node name="Spectrum" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 212.0
+offset_bottom = 220.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 62
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 45
+
+[node name="Shell" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="HBoxContainer" parent="SafeArea/Shell"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Heading" type="Label" parent="SafeArea/Shell/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PageTitle"
+text = "$collection.showcase.albums"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="HeaderActions" type="HBoxContainer" parent="SafeArea/Shell/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PickerTools" type="VBoxContainer" parent="SafeArea/Shell"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Scroll" type="ScrollContainer" parent="SafeArea/Shell"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Body" type="VBoxContainer" parent="SafeArea/Shell/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="EditorPlaceholder" type="TextureRect" parent="SafeArea/Shell/Scroll/Body"]
+custom_minimum_size = Vector2(160, 210)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("2_placeholder")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlaceholderCaption" type="Label" parent="SafeArea/Shell/Scroll/Body"]
+layout_mode = 2
+theme_type_variation = &"StageHint"
+text = "$collection.showcase.empty_albums"
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="SafeArea/Shell"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+autowrap_mode = 2
+
+[node name="Footer" type="VBoxContainer" parent="SafeArea/Shell"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 44
+
+[node name="Actions" type="HBoxContainer" parent="SafeArea/Shell/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 46
+
+[node name="PlaceholderAction" type="Button" parent="SafeArea/Shell/Footer/Actions"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "$collection.showcase.new_album"
+
+[node name="Back" type="Button" parent="SafeArea/Shell/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "$collection.showcase.back"
+
+[node name="ListFooterReserve" type="Control" parent="SafeArea/Shell"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 122)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ShowcasePreviewEdit" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -322.0
+offset_top = 71.0
+offset_right = -48.0
+offset_bottom = 142.0
+grow_horizontal = 0
+text = "$collection.showcase.edit"
+
+[node name="ShowcaseVeil" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -328.0
+offset_right = -48.0
+offset_top = -148.0
+offset_bottom = -76.0
+text = "$collection.showcase.hide_controls"
+
+[node name="ShowcaseReturnTop" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_right = -28.0
+offset_top = -176.0
+offset_bottom = -44.0
+text = "$collection.showcase.back"
+
+[node name="IllustrationHint" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+offset_left = 48.0
+offset_top = 71.0
+offset_right = 156.0
+offset_bottom = 179.0
+text = "$collection.showcase.preview"
+
+[node name="CoverOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0)
+
+[node name="CoverPanel" type="PanelContainer" parent="CoverOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.199
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CoverInset" type="MarginContainer" parent="CoverOverlay/CoverPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_right = 48
+
+[node name="CoverBody" type="VBoxContainer" parent="CoverOverlay/CoverPanel/CoverInset"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="CoverHeading" type="Label" parent="CoverOverlay/CoverPanel/CoverInset/CoverBody"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 167)
+layout_mode = 2
+theme_type_variation = &"PageTitle"
+text = "$collection.showcase.choose_template"
+vertical_alignment = 1
+
+[node name="CoverScroll" type="ScrollContainer" parent="CoverOverlay/CoverPanel/CoverInset/CoverBody"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CoverGrid" type="GridContainer" parent="CoverOverlay/CoverPanel/CoverInset/CoverBody/CoverScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 3
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 58
+
+[node name="CoverClose" type="Button" parent="CoverOverlay/CoverPanel/CoverInset/CoverBody"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "$collection.showcase.close"
+
+[node name="EffectPreview" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ShowcaseModal" parent="." instance=ExtResource("3_modal")]
+unique_name_in_owner = true

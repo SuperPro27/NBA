@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="843" height="1207" viewBox="0 0 843 1207">
+  <!-- Flareon V SWSHP SWSH179. Geometry in source-card pixels, origin top left. -->
+  <defs><path id="actor" d="M330 488.6 L339 489.3 Q329 478 332 464.4 Q333 459.1 340.3 455.7
+Q339.5 441 347.1 431.4 C340.1 407.2 354 389.4 375.3 385.4
+C375.7 353.6 397.3 321.5 406.4 301.8 Q409.7 277.7 428.5 262.1
+C424.6 285.1 421 309.7 423.5 335.4 L425.1 334.5 Q418.3 358 406.1 383.5
+Q422 374.2 422.6 350.8 Q432.7 357.4 439.4 380.7
+L448 377.4 L453.2 372.7 L455.8 381.7 Q461.9 382.3 471.8 378.9
+Q463.1 372.6 458.9 359.9 L461.7 361.1 Q446.5 338.3 457.3 313.3 L467.7 332
+Q463.2 289 495.5 264.4 L493.7 288.4 Q508.5 266.2 524.5 263 L522.4 267.9
+Q530.3 261.6 536.4 261.6 Q552.6 248.8 573.9 246.7
+Q564.9 220.5 542.3 216.9 Q551.4 209.2 573.7 214.5
+Q584.6 227.8 599.7 241.6 Q605 246.2 610.7 254.2
+L609 247.1 Q620.7 256.2 630.6 264.6 L639 260.2 Q640.2 284.9 635.9 302.7
+L645.5 291.8 L644.8 311.3 Q655.9 304.1 671.1 307.3
+Q654.1 316.8 651.5 330.9 Q648.8 354.9 643.5 362.8
+Q648 362.5 653.6 364.7 L649.3 368.6 Q661.7 367.5 667 372.5
+Q653.6 374 647.4 392.6 Q630 457.5 556.9 446.4
+C557.7 460.2 573.7 465.1 568.6 490.7 Q561.6 506.8 549.1 524.8
+Q543.6 528.7 539.3 524.4 Q531 521.2 536.3 513.8 Q544.5 504.6 540.7 491.7
+C530.8 500.7 517.8 510.5 511 488.9 L508.8 485.4 L499.1 497.8
+Q507.6 499.1 511.8 505.5 Q498.7 506.9 490.6 524.8
+Q483.3 541.9 461.9 542.6 L456.5 548.6 C444.9 567.3 422.3 583.3 412 599.4
+Q405.6 607.9 398.1 603.1 Q391.9 603.3 390.5 598.2
+Q382.1 594.1 386 586.8 L393.1 579.1 L390.9 577.8 Q399.6 568.6 400.3 556.5
+Q397.2 575.1 383.7 568.1 Q373.8 566.4 377 555.4 L370.9 546.7 Q352.8 545.6 346.3 533.8
+L349 532.9 Q338.5 526.8 336.4 511.4 Q335.9 499.8 330 488.6 Z"/></defs>
+  <rect width="843" height="1207" fill="#000"/>
+  <g transform="translate(55 92)" stroke-linejoin="round">
+    <use xlink:href="#actor" stroke="#000008" stroke-width="54" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#00001a" stroke-width="44" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#00002f" stroke-width="36" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#00004d" stroke-width="30" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#00006e" stroke-width="24" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#000096" stroke-width="18" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#0000bb" stroke-width="14" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#0000e2" stroke-width="10" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#0000f8" stroke-width="6" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#0000ff" stroke-width="4" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#0005ff" stroke-width="20" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#0019ff" stroke-width="17" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#0034ff" stroke-width="15" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#005aff" stroke-width="13" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#008aff" stroke-width="11" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#00b5ff" stroke-width="9" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#00daff" stroke-width="7" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#00f5ff" stroke-width="5" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#00ffff" stroke-width="3" fill="#0ff"/>
+    <use xlink:href="#actor" fill="#fff"/>
+  </g>
+</svg>

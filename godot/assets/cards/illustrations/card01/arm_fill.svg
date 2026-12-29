@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200">
+  <defs>
+    <clipPath id="palm">
+      <path d="M527 653 Q522 618 542 591 Q544 583 568 572 L589 555 L618 549
+        Q631 548 632 575 L648 567 L644 647 L600 665 L578 682 Z"/>
+    </clipPath>
+    <clipPath id="elbow">
+      <path d="M295 715 L408 705 Q417 746 460 826 Q489 777 502 734
+        Q519 692 527 646 L587 665 Q578 675 577 689
+        C557 747 546 784 541 823 Q535 865 522 891
+        C508 923 502 929 495 961 Q492 974 458 972
+        Q452 971 443 959 Q420 928 397 903 Q372 873 356 838
+        C342 809 315 754 304 724 Z"/>
+    </clipPath>
+    <clipPath id="near">
+      <path d="M739 816 L861 816 Q841 858 828 909
+        C809 955 783 1002 755 1044 H655 Q675 985 695 940
+        C712 904 724 882 727 861 Q730 833 739 816 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Continue the jaw around the thumb and carry the neck shadow
+       down behind the palm. The silver hoop stays on the head. -->
+  <g clip-path="url(#palm)">
+    <path fill="#38181d" d="M520 547 H651 V686 H520 Z"/>
+    <path fill="#956644" d="M609 550 H650 V682 H561 Q607 644 609 550"/>
+    <path fill="#dfae9d" d="M599 626 Q578 648 574 687 H647 V644 Z"/>
+    <path fill="#deae9d" stroke="#34140e" stroke-width="1.5" d="M538 548 L541 554 Q541 562 552 561 Q612 561 633 548 L650 536 L543 538 Z"/>
+    <path fill="#8b8472" stroke="#2b110f" stroke-width="1.6" d="M576 681 L585 653 L593 651 L584 683 Z"/>
+  </g>
+  <!-- Behind the moving near elbow are the wall, bench, dress, curls,
+       far arm, and the lower tip of the ivory top. -->
+  <g clip-path="url(#elbow)">
+    <path fill="#80463d" d="M289 634 H591 V980 H289 Z"/>
+    <path fill="#68412a" d="M380 949 H495 V957 H380 Z"/>
+    <path fill="#423210" d="M380 955 H495 V978 H380 Z"/>
+    <path fill="#381610" d="M389 878 H391 V950 H389 Z"/>
+    <path fill="#351411" stroke="#2e0d0b" stroke-width="1.5" d="M282 775 H409 Q425 884 377 898 Q341 914 282 902 Z"/>
+    <path fill="#69211e" d="M282 777 H404 Q410 876 283 853 Z"/>
+    <path fill="#b87967" stroke="#310c0b" stroke-width="1.8" d="M290 700 L430 694 L400 759 Q344 753 289 778 Z"/>
+    <path fill="#38171c" d="M386 625 H531 L513 826 L429 804 Q417 755 386 737 Z"/>
+    <path fill="#7e573a" d="M476 642 C466 683 394 702 410 730 Q415 708 442 701 Q420 732 462 758 L491 787 L497 758 Q431 710 476 642 Z"/>
+    <path fill="#67491d" d="M396 702 Q415 749 474 778 Q491 792 483 823 Q468 797 416 763 Z"/>
+    <path fill="#966844" stroke="#321008" stroke-width="1.6" d="M532 645 Q497 652 493 766 L482 870 L467 985 H588 L602 624 Z"/>
+    <path fill="#878370" stroke="#32100a" stroke-width="1.6" d="M585 655 L515 845 Q481 935 560 953 L592 654 Z"/>
+    <path fill="#966844" stroke="#35110a" stroke-width="1.6" d="M596 652 L540 819 L580 848 L598 722 Z"/>
+    <path fill="#d7c8bc" d="M552 799 L589 862 L548 915 Q522 894 511 869 Z"/>
+  </g>
+  <!-- Skin underneath the fingers draped over the far shoulder. -->
+  <path fill="#dfae9d" d="M781 681 Q797 711 795 724 Q810 731 817 705
+    L817 699 L810 731 Q799 773 818 775 L826 772 Q830 798 851 785
+    L870 759 L869 703 L836 683 Z"/>
+  <!-- The near arm covers a narrow continuation of the fabric. -->
+  <g clip-path="url(#near)">
+    <path fill="#8a8573" d="M648 805 H874 V1048 H648 Z"/>
+    <path fill="#dac8bc" d="M655 813 H860 Q724 863 745 948 Q707 971 660 1032 Z"/>
+    <path fill="#878471" d="M651 918 Q687 927 706 981 L710 1054 H652 Z"/>
+    <path fill="none" stroke="#302314" stroke-width="1.6" d="M643 972 Q685 979 721 960"/>
+    <path fill="#966844" stroke="#321110" stroke-width="1.6" d="M816 805 L795 875 Q813 913 854 910 L880 817 Z"/>
+    <path fill="#d7c9bd" d="M647 973 Q681 994 696 1018 L688 1047 H646 Z"/>
+  </g>
+</svg>

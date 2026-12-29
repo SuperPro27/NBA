@@ -1,0 +1,578 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/components/openpack_collection_view.gd" id="1_view"]
+[ext_resource type="PackedScene" path="res://game/cards/card_preview.tscn" id="2_preview"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlases/ccg_control_symbols.png" id="3_symbols"]
+[ext_resource type="Shader" path="res://assets/vfx/pack_opening/openpack_album_glint.gdshader" id="4_glint"]
+[ext_resource type="Script" path="res://game/ui/components/openpack_registration_preview.gd" id="5_registration_preview"]
+[ext_resource type="PackedScene" path="res://game/ui/components/collection_progress_panel.tscn" id="6_progress"]
+[ext_resource type="Script" path="res://game/ui/components/collection_progress_track.gd" id="7_track"]
+
+[ext_resource type="Script" path="res://game/ui/components/registration_total.gd" id="reg_total"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_album"]
+atlas = ExtResource("3_symbols")
+region = Rect2(64, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_prompt"]
+content_margin_left = 26.0
+content_margin_top = 15.0
+content_margin_right = 23.0
+content_margin_bottom = 15.0
+bg_color = Color(0.12, 0.18, 0.25, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.29, 0.43, 0.53, 1)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+shadow_color = Color(0.032, 0.076, 0.13, 0.24)
+shadow_size = 14
+shadow_offset = Vector2(0, 9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_album_mark"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.17, 0.46, 0.59, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.7, 0.78, 1)
+corner_radius_top_left = 23
+corner_radius_top_right = 23
+corner_radius_bottom_right = 23
+corner_radius_bottom_left = 23
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_album_glint"]
+resource_local_to_scene = true
+shader = ExtResource("4_glint")
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_registration_track"]
+resource_local_to_scene = true
+bg_color = Color(0.29, 0.43, 0.53, 0.65)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_registration_fill"]
+resource_local_to_scene = true
+bg_color = Color(0.36, 0.7, 0.78, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_album_stat"]
+resource_local_to_scene = true
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 8.0
+bg_color = Color(0.12, 0.18, 0.25, 1)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 1
+border_color = Color(0.29, 0.43, 0.53, 0.65)
+border_blend = true
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[sub_resource type="Gradient" id="Gradient_album_rule"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.69, 0.45, 0.9, 0.82, 0.39, 0.57, 0.79, 0.81, 0.25, 0.84, 0.78, 0.92)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_album_rule"]
+gradient = SubResource("Gradient_album_rule")
+width = 256
+height = 4
+fill_to = Vector2(1, 0)
+
+[node name="OpenPackCollectionView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_view")
+
+[node name="Catalog" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_right = -14.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="SeriesHeader" type="VBoxContainer" parent="Catalog"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 440)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 21
+alignment = 1
+
+[node name="SeriesMark" type="PanelContainer" parent="Catalog/SeriesHeader"]
+custom_minimum_size = Vector2(126, 126)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_album_mark")
+
+[node name="Icon" type="TextureRect" parent="Catalog/SeriesHeader/SeriesMark"]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_album")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Catalog/SeriesHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"OpenPackTitle"
+theme_override_font_sizes/font_size = 61
+text = "$openpack.album.series.sv8"
+horizontal_alignment = 1
+
+[node name="SeriesStats" type="HBoxContainer" parent="Catalog/SeriesHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 19
+
+[node name="StandardStat" type="PanelContainer" parent="Catalog/SeriesHeader/SeriesStats"]
+custom_minimum_size = Vector2(278, 68)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_album_stat")
+
+[node name="Progress" type="Label" parent="Catalog/SeriesHeader/SeriesStats/StandardStat"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"OpenPackTitle"
+theme_override_font_sizes/font_size = 42
+text = "◆  0 / 0"
+horizontal_alignment = 1
+
+[node name="SpecialStat" type="PanelContainer" parent="Catalog/SeriesHeader/SeriesStats"]
+custom_minimum_size = Vector2(162, 68)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_album_stat")
+
+[node name="SpecialCount" type="Label" parent="Catalog/SeriesHeader/SeriesStats/SpecialStat"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"OpenPackTitle"
+theme_override_font_sizes/font_size = 42
+text = "★  0"
+horizontal_alignment = 1
+
+[node name="GoldStat" type="PanelContainer" parent="Catalog/SeriesHeader/SeriesStats"]
+custom_minimum_size = Vector2(162, 68)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_album_stat")
+
+[node name="GoldCount" type="Label" parent="Catalog/SeriesHeader/SeriesStats/GoldStat"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"OpenPackTitle"
+theme_override_font_sizes/font_size = 42
+text = "✦  0"
+horizontal_alignment = 1
+
+[node name="SeriesRule" type="TextureRect" parent="Catalog"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_album_rule")
+expand_mode = 1
+
+[node name="Cards" type="ScrollContainer" parent="Catalog"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Slots" type="GridContainer" parent="Catalog/Cards"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 11
+columns = 5
+
+[node name="Footer" type="CenterContainer" parent="Catalog"]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Done" type="Button" parent="Catalog/Footer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(470, 122)
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "$openpack.album.continue"
+
+[node name="ContinueGlow" type="Panel" parent="Catalog/Footer/Done"]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Registration" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RegistrationPrompt" type="PanelContainer" parent="Registration"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.047
+anchor_top = 0.116
+anchor_right = 0.953
+anchor_bottom = 0.198
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_prompt")
+
+[node name="Content" type="HBoxContainer" parent="Registration/RegistrationPrompt"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 27
+
+[node name="Mark" type="PanelContainer" parent="Registration/RegistrationPrompt/Content"]
+custom_minimum_size = Vector2(98, 98)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_album_mark")
+
+[node name="Icon" type="TextureRect" parent="Registration/RegistrationPrompt/Content/Mark"]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_album")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Instruction" type="Label" parent="Registration/RegistrationPrompt/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 40
+theme_override_constants/line_spacing = 9
+text = "$openpack.album.prompt"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="RegistrationCard" type="Control" parent="Registration"]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("5_registration_preview")
+
+[node name="IncomingCard" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotGlint" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_album_glint")
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Transfer" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TransferCards" type="Control" parent="Transfer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AlbumDestination" type="PanelContainer" parent="Transfer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.31
+anchor_top = 1.0
+anchor_right = 0.31
+anchor_bottom = 1.0
+offset_left = -53.0
+offset_top = -127.0
+offset_right = 53.0
+offset_bottom = -21.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_album_mark")
+
+[node name="Icon" type="TextureRect" parent="Transfer/AlbumDestination"]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_album")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LifetimeReadout" type="PanelContainer" parent="Transfer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_prompt")
+
+[node name="Readout" type="VBoxContainer" parent="Transfer/LifetimeReadout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="LifetimeTitle" type="Label" parent="Transfer/LifetimeReadout/Readout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="LifetimeCount" type="Label" parent="Transfer/LifetimeReadout/Readout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OpenPackTitle"
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+
+[node name="LifetimeMilestones" type="Control" parent="Transfer/LifetimeReadout/Readout"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("7_track")
+
+[node name="RegistrationTotal" type="Control" parent="."]
+top_level = true
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("reg_total")
+
+[node name="Haze" type="ColorRect" parent="RegistrationTotal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.7, 0.8, 0.94, 0.22)
+
+[node name="RegistrationTotalPanel" type="PanelContainer" parent="RegistrationTotal"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -498.0
+offset_top = -179.0
+offset_right = 498.0
+offset_bottom = 179.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_prompt")
+offset_transform_enabled = true
+offset_transform_visual_only = true
+offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+
+[node name="Layout" type="Control" parent="RegistrationTotal/RegistrationTotalPanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RegistrationTotalMark" type="PanelContainer" parent="RegistrationTotal/RegistrationTotalPanel/Layout"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.135
+anchor_top = 0.30
+anchor_right = 0.266
+anchor_bottom = 0.702
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_album_mark")
+
+[node name="Icon" type="TextureRect" parent="RegistrationTotal/RegistrationTotalPanel/Layout/RegistrationTotalMark"]
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_album")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Readout" type="Control" parent="RegistrationTotal/RegistrationTotalPanel/Layout"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Wordmark" type="Control" parent="RegistrationTotal/RegistrationTotalPanel/Layout/Readout"]
+layout_mode = 1
+anchor_left = 0.392
+anchor_top = 0.085
+anchor_right = 0.745
+anchor_bottom = 0.45
+mouse_filter = 2
+
+[node name="Heading" type="Control" parent="RegistrationTotal/RegistrationTotalPanel/Layout/Readout"]
+layout_mode = 1
+anchor_left = 0.344
+anchor_top = 0.492
+anchor_right = 0.79
+anchor_bottom = 0.696
+mouse_filter = 2
+
+[node name="RegistrationTotalTitle" type="Label" parent="RegistrationTotal/RegistrationTotalPanel/Layout/Readout/Heading"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 0.61
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 42
+text = "$openpack.album.registration_total"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="RegistrationTotalCount" type="Label" parent="RegistrationTotal/RegistrationTotalPanel/Layout/Readout/Heading"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.625
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"OpenPackTitle"
+theme_override_font_sizes/font_size = 45
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RegistrationTotalProgress" type="ProgressBar" parent="RegistrationTotal/RegistrationTotalPanel/Layout/Readout"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.378
+anchor_top = 0.752
+anchor_right = 0.756
+anchor_bottom = 0.884
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBox_registration_track")
+theme_override_styles/fill = SubResource("StyleBox_registration_fill")
+step = 1.0
+show_percentage = false
+
+[node name="RegistrationMilestone" type="Label" parent="RegistrationTotal/RegistrationTotalPanel/Layout"]
+layout_mode = 1
+anchor_left = 0.12
+anchor_top = -0.215
+anchor_right = 0.88
+anchor_bottom = 0.074
+mouse_filter = 2
+theme_override_font_sizes/font_size = 51
+text = "$openpack.album.registration_milestone"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+offset_transform_enabled = true
+offset_transform_visual_only = true
+offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+
+[node name="RegistrationSkip" type="Button" parent="."]
+z_index = 1
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(124, 124)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -137.0
+offset_top = -136.0
+offset_right = -13.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"PickerIconButton"
+icon_alignment = 1
+
+[node name="CardDetail" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+color = Color(0.045, 0.052, 0.072, 0.94)
+
+[node name="EnlargedCard" parent="CardDetail" instance=ExtResource("2_preview")]
+unique_name_in_owner = true
+layout_mode = 0
+limit_to_texture_resolution = false
+
+[node name="RegistrationRewards" parent="." instance=ExtResource("6_progress")]
+unique_name_in_owner = true
+top_level = true
+layout_mode = 1

@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[node name="AudioChannel" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 302)
+theme_type_variation = &"SampleTray"
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="HBoxContainer" parent="Layout"]
+custom_minimum_size = Vector2(0, 146)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StartGap" type="Control" parent="Layout/Header"]
+custom_minimum_size = Vector2(28, 0)
+mouse_filter = 2
+layout_mode = 2
+
+[node name="ChannelName" type="Label" parent="Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "$settings.audio.music"
+vertical_alignment = 1
+
+[node name="Percent" type="Label" parent="Layout/Header"]
+custom_minimum_size = Vector2(102, 0)
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+visible = false
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Enabled" type="CheckButton" parent="Layout/Header"]
+custom_minimum_size = Vector2(292, 128)
+layout_mode = 2
+flat = true
+
+[node name="EndGap" type="Control" parent="Layout/Header"]
+custom_minimum_size = Vector2(17, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Level" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+
+[node name="Volume" type="HSlider" parent="Layout/Level"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_horizontal = 3
+step = 1.0
+value = 100.0
+scrollable = false

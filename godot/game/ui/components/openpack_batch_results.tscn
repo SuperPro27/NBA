@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/components/openpack_batch_results.gd" id="1_script"]
+[ext_resource type="Theme" path="res://assets/ui/themes/ccg_theme_light.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/cards/illustrations/openpack/sv8-1.png" id="3_face"]
+
+[sub_resource type="Gradient" id="Gradient_prism"]
+offsets = PackedFloat32Array(0, 0.05, 0.3, 0.52, 0.8, 0.95, 1)
+colors = PackedColorArray(1, 0.64, 0.37, 0, 0.98, 0.6, 0.3, 1, 0.89, 0.46, 0.72, 1, 0.68, 0.57, 0.95, 1, 0.43, 0.75, 0.96, 1, 0.34, 0.88, 0.85, 1, 0.34, 0.88, 0.85, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture_prism"]
+gradient = SubResource("Gradient_prism")
+
+[node name="OpenPackBatchResults" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Insets" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="Insets"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Insets/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 98)
+layout_mode = 2
+theme_type_variation = &"PageTitle"
+text = "$openpack.batch.results"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Divider" type="TextureRect" parent="Insets/Layout"]
+custom_minimum_size = Vector2(0, 7)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture_prism")
+expand_mode = 1
+
+[node name="ResultsScroll" type="ScrollContainer" parent="Insets/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PackResults" type="VBoxContainer" parent="Insets/Layout/ResultsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 54
+
+[node name="PackPlaceholder" type="VBoxContainer" parent="Insets/Layout/ResultsScroll/PackResults"]
+layout_mode = 2
+
+[node name="PackLabel" type="Label" parent="Insets/Layout/ResultsScroll/PackResults/PackPlaceholder"]
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "$openpack.batch.index"
+horizontal_alignment = 1
+
+[node name="CardPlaceholder" type="TextureRect" parent="Insets/Layout/ResultsScroll/PackResults/PackPlaceholder"]
+custom_minimum_size = Vector2(294, 411)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("3_face")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Continue" type="Button" parent="Insets/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(438, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "$openpack.batch.continue"
+text_overrun_behavior = 3

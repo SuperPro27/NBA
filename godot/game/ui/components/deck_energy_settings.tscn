@@ -1,0 +1,228 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/components/deck_energy_settings.gd" id="1_settings"]
+[ext_resource type="Shader" path="res://assets/vfx/collection_scrim.gdshader" id="2_scrim"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scrim"]
+resource_local_to_scene = true
+shader = ExtResource("2_scrim")
+
+[node name="DeckEnergySettings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="EnergyScrim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_scrim")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EnergyPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 638.0
+offset_right = 1125.0
+offset_bottom = 2436.0
+mouse_filter = 0
+theme_type_variation = &"PreviewStage"
+
+[node name="Insets" type="MarginContainer" parent="EnergyPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 18
+
+[node name="Content" type="VBoxContainer" parent="EnergyPanel/Insets"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="EnergyHeading" type="VBoxContainer" parent="EnergyPanel/Insets/Content"]
+custom_minimum_size = Vector2(0, 146)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EnergyTitle" type="Label" parent="EnergyPanel/Insets/Content/EnergyHeading"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PageTitle"
+text = "$collection.deck.energy_title"
+horizontal_alignment = 1
+vertical_alignment = 0
+text_overrun_behavior = 3
+
+[node name="EnergySubtitle" type="Label" parent="EnergyPanel/Insets/Content/EnergyHeading"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "$collection.deck.energy_subtitle"
+theme_type_variation = &"SecondaryLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EnergyScroll" type="ScrollContainer" parent="EnergyPanel/Insets/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="ScrollInsets" type="MarginContainer" parent="EnergyPanel/Insets/Content/EnergyScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 83
+theme_override_constants/margin_bottom = 24
+
+[node name="ScrollContent" type="VBoxContainer" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets"]
+layout_mode = 2
+theme_override_constants/separation = 67
+
+[node name="Types" type="PanelContainer" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent"]
+custom_minimum_size = Vector2(0, 811)
+layout_mode = 2
+theme_type_variation = &"SampleTray"
+
+[node name="TypeInsets" type="MarginContainer" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_bottom = 24
+
+[node name="TypeContent" type="VBoxContainer" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets"]
+layout_mode = 2
+theme_override_constants/separation = 76
+
+[node name="EnergyChoices" type="GridContainer" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets/TypeContent"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 35
+
+[node name="EnergyGrass" type="Button" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets/TypeContent/EnergyChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 83)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "$collection.type.grass"
+text_overrun_behavior = 3
+
+[node name="EnergyFire" type="Button" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets/TypeContent/EnergyChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 83)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "$collection.type.fire"
+text_overrun_behavior = 3
+
+[node name="EnergyWater" type="Button" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets/TypeContent/EnergyChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 83)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "$collection.type.water"
+text_overrun_behavior = 3
+
+[node name="EnergyLightning" type="Button" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets/TypeContent/EnergyChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 83)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "$collection.type.lightning"
+text_overrun_behavior = 3
+
+[node name="EnergyPsychic" type="Button" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets/TypeContent/EnergyChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 83)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "$collection.type.psychic"
+text_overrun_behavior = 3
+
+[node name="EnergyFighting" type="Button" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets/TypeContent/EnergyChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 83)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "$collection.type.fighting"
+text_overrun_behavior = 3
+
+[node name="EnergyDarkness" type="Button" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets/TypeContent/EnergyChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 83)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "$collection.type.darkness"
+text_overrun_behavior = 3
+
+[node name="EnergyMetal" type="Button" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets/TypeContent/EnergyChoices"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 83)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "$collection.type.metal"
+text_overrun_behavior = 3
+
+[node name="EnergyLimit" type="Label" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Types/TypeInsets/TypeContent"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SecondaryLabel"
+text = "$collection.deck.energy_limit"
+autowrap_mode = 3
+
+[node name="Automatic" type="PanelContainer" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent"]
+custom_minimum_size = Vector2(0, 302)
+layout_mode = 2
+theme_type_variation = &"SampleTray"
+
+[node name="AutoInsets" type="MarginContainer" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Automatic"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 20
+
+[node name="AutoContent" type="VBoxContainer" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Automatic/AutoInsets"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="EnergyAuto" type="CheckButton" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Automatic/AutoInsets/AutoContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+button_pressed = true
+text = "$collection.deck.energy_automatic"
+flat = true
+text_overrun_behavior = 3
+
+[node name="EnergyAutoHint" type="Label" parent="EnergyPanel/Insets/Content/EnergyScroll/ScrollInsets/ScrollContent/Automatic/AutoInsets/AutoContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "$collection.deck.energy_automatic_hint"
+autowrap_mode = 3
+
+[node name="EnergyClose" type="Button" parent="EnergyPanel/Insets/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 132)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "×"

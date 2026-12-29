@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200">
+  <!-- Inner edge of the painted metal lip, including the opening for the counter. -->
+  <path fill="white" d="M44 60 H914
+    C919 294 921 884 912 1040
+    C906 1069 881 1096 855 1096
+    L105 1104 Q65 1104 64 1052
+    C56 760 46 400 44 60 Z"/>
+</svg>

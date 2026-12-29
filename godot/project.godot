@@ -1,0 +1,40 @@
+config_version=5
+
+[application]
+
+config/name="NBA CCG"
+config/version="0.1.2"
+run/main_scene="res://game/main.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+
+[autoload]
+
+AppSettings="*res://game/core/app_settings.gd"
+
+[display]
+
+window/size/viewport_width=1125
+window/size/viewport_height=2436
+window/size/window_width_override=375
+window/size/window_height_override=812
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[dotnet]
+
+project/assembly_name="NBA CCG"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/prismwright_card_editor/plugin.cfg")
+
+[gui]
+
+theme/custom="res://assets/ui/themes/ccg_theme.tres"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.223529, 0.235294, 0.254902, 1)

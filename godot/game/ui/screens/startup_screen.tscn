@@ -1,0 +1,535 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/screens/card_gallery.gd" id="1_gallery"]
+[ext_resource type="PackedScene" path="res://game/cards/card_preview.tscn" id="2_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/openpack/pack.webp" id="3_pack"]
+[ext_resource type="PackedScene" path="res://game/ui/screens/openpack_opening.tscn" id="4_pack_opening"]
+[ext_resource type="PackedScene" path="res://game/ui/components/full_art_parallax_prototype.tscn" id="5_full_art"]
+[ext_resource type="PackedScene" path="res://game/ui/components/main_nav_tab.tscn" id="6_nav_tab"]
+[ext_resource type="PackedScene" path="res://game/ui/screens/settings_screen.tscn" id="7_settings"]
+[ext_resource type="PackedScene" path="res://game/ui/screens/collection_backpack_screen.tscn" id="8_backpack"]
+
+[ext_resource type="Script" path="res://game/ui/components/home_pack.gd" id="9_home_pack"]
+[ext_resource type="Shader" path="res://assets/vfx/pack_opening/home_backdrop.gdshader" id="11_sky"]
+[ext_resource type="Script" path="res://game/ui/components/home_pack_page.gd" id="13_home"]
+[ext_resource type="Script" path="res://game/ui/components/home_pack_tools.gd" id="14_tools"]
+[ext_resource type="Script" path="res://game/ui/components/home_pack_sheet.gd" id="15_sheet"]
+
+[sub_resource type="Gradient" id="Gradient_ribbon"]
+offsets = PackedFloat32Array(0, 0.16, 0.42, 0.58, 0.84, 1)
+colors = PackedColorArray(0.37, 0.41, 0.49, 0, 0.37, 0.41, 0.49, 0.24, 0.37, 0.41, 0.49, 0.72, 0.37, 0.41, 0.49, 0.81, 0.37, 0.41, 0.49, 0.24, 0.37, 0.41, 0.49, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture_ribbon"]
+gradient = SubResource("Gradient_ribbon")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+resource_local_to_scene = true
+shader = ExtResource("11_sky")
+
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_samples"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_navigation"]
+
+[sub_resource type="Gradient" id="Gradient_background"]
+offsets = PackedFloat32Array(0, 0.46, 1)
+colors = PackedColorArray(0.207843, 0.219608, 0.235294, 1, 0.188235, 0.196078, 0.211765, 1, 0.176471, 0.188235, 0.203922, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_background"]
+gradient = SubResource("Gradient_background")
+width = 96
+height = 256
+fill_to = Vector2(0.72, 1)
+
+[node name="StartupScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gallery")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_background")
+expand_mode = 1
+
+[node name="HomeBackdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_sky")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 62.5
+offset_top = 66.0
+offset_right = -62.5
+offset_bottom = -66.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 28
+
+[node name="Pages" type="Control" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="HomePage" type="Control" parent="Layout/Pages"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 1125.0
+offset_bottom = 2436.0
+mouse_filter = 2
+script = ExtResource("13_home")
+
+[node name="PackImage" type="Control" parent="Layout/Pages/HomePage"]
+unique_name_in_owner = true
+layout_mode = 0
+script = ExtResource("9_home_pack")
+
+[node name="Surface" type="TextureRect" parent="Layout/Pages/HomePage/PackImage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_pack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="World" type="SubViewport" parent="Layout/Pages/HomePage/PackImage"]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(480, 720)
+render_target_update_mode = 0
+
+[node name="Camera" type="Camera3D" parent="Layout/Pages/HomePage/PackImage/World"]
+current = true
+fov = 28.0
+
+[node name="Pack" type="MeshInstance3D" parent="Layout/Pages/HomePage/PackImage/World"]
+
+[node name="Ribbon" type="TextureRect" parent="Layout/Pages/HomePage"]
+layout_mode = 0
+mouse_filter = 2
+texture = SubResource("GradientTexture_ribbon")
+expand_mode = 1
+
+[node name="HomeTitle" type="Label" parent="Layout/Pages/HomePage/Ribbon"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 39
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "$main.home.prompt"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HomeBatch" type="Button" parent="Layout/Pages/HomePage"]
+unique_name_in_owner = true
+layout_mode = 0
+text = "$main.home.open_quantity"
+clip_text = true
+
+[node name="BatchTip" type="Label" parent="Layout/Pages/HomePage/HomeBatch"]
+layout_mode = 0
+mouse_filter = 2
+text = "$main.home.batch_tip"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Packs" type="Button" parent="Layout/Pages/HomePage"]
+unique_name_in_owner = true
+layout_mode = 0
+text = "$main.home.open_pack"
+clip_text = true
+
+[node name="HomeOdds" type="Button" parent="Layout/Pages/HomePage"]
+layout_mode = 0
+text = "$main.home.odds"
+clip_text = true
+
+[node name="HomeBack" type="Button" parent="Layout/Pages/HomePage"]
+layout_mode = 0
+
+[node name="HomeOther" type="Button" parent="Layout/Pages/HomePage"]
+layout_mode = 0
+text = "$main.home.pick_other"
+clip_text = true
+
+[node name="HomeTools" type="Control" parent="Layout/Pages/HomePage"]
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("14_tools")
+
+[node name="HomePackSheet" type="Control" parent="Layout/Pages/HomePage"]
+visible = false
+layout_mode = 0
+script = ExtResource("15_sheet")
+
+[node name="CardFacePage" type="VBoxContainer" parent="Layout/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 28
+
+[node name="Title" type="Label" parent="Layout/Pages/CardFacePage"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PageTitle"
+text = "卡面预览"
+vertical_alignment = 1
+
+[node name="Tools" type="PanelContainer" parent="Layout/Pages/CardFacePage"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Selectors" type="HBoxContainer" parent="Layout/Pages/CardFacePage/Tools"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CardColumn" type="VBoxContainer" parent="Layout/Pages/CardFacePage/Tools/Selectors"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Caption" type="Label" parent="Layout/Pages/CardFacePage/Tools/Selectors/CardColumn"]
+layout_mode = 2
+theme_type_variation = &"FieldCaption"
+text = "卡图"
+
+[node name="RaritySelector" type="OptionButton" parent="Layout/Pages/CardFacePage/Tools/Selectors/CardColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 156)
+layout_mode = 2
+tooltip_text = "卡图分组"
+text_overrun_behavior = 3
+fit_to_longest_item = false
+
+[node name="EffectColumn" type="VBoxContainer" parent="Layout/Pages/CardFacePage/Tools/Selectors"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Caption" type="Label" parent="Layout/Pages/CardFacePage/Tools/Selectors/EffectColumn"]
+layout_mode = 2
+theme_type_variation = &"FieldCaption"
+text = "表现"
+
+[node name="EffectSelector" type="OptionButton" parent="Layout/Pages/CardFacePage/Tools/Selectors/EffectColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 156)
+layout_mode = 2
+tooltip_text = "更换当前卡图的光效"
+text_overrun_behavior = 3
+fit_to_longest_item = false
+
+[node name="ParallaxColumn" type="VBoxContainer" parent="Layout/Pages/CardFacePage/Tools/Selectors"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Caption" type="Label" parent="Layout/Pages/CardFacePage/Tools/Selectors/ParallaxColumn"]
+layout_mode = 2
+theme_type_variation = &"FieldCaption"
+text = "分层"
+
+[node name="ParallaxSelector" type="OptionButton" parent="Layout/Pages/CardFacePage/Tools/Selectors/ParallaxColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 156)
+layout_mode = 2
+tooltip_text = "当前样卡的分层选项"
+text_overrun_behavior = 3
+fit_to_longest_item = false
+
+[node name="Content" type="PanelContainer" parent="Layout/Pages/CardFacePage"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_type_variation = &"PreviewStage"
+
+[node name="Gallery" type="VBoxContainer" parent="Layout/Pages/CardFacePage/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="PerspectiveTuning" type="HBoxContainer" parent="Layout/Pages/CardFacePage/Content/Gallery"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="TiltStrengthColumn" type="VBoxContainer" parent="Layout/Pages/CardFacePage/Content/Gallery/PerspectiveTuning"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TiltStrengthCaption" type="Label" parent="Layout/Pages/CardFacePage/Content/Gallery/PerspectiveTuning/TiltStrengthColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "倾斜幅度 0.45"
+horizontal_alignment = 1
+
+[node name="TiltStrengthSlider" type="HSlider" parent="Layout/Pages/CardFacePage/Content/Gallery/PerspectiveTuning/TiltStrengthColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+tooltip_text = "倾斜幅度"
+max_value = 0.75
+step = 0.01
+value = 0.45
+
+[node name="PerspectiveFovColumn" type="VBoxContainer" parent="Layout/Pages/CardFacePage/Content/Gallery/PerspectiveTuning"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="PerspectiveFovCaption" type="Label" parent="Layout/Pages/CardFacePage/Content/Gallery/PerspectiveTuning/PerspectiveFovColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "视场角 90°"
+horizontal_alignment = 1
+
+[node name="PerspectiveFovSlider" type="HSlider" parent="Layout/Pages/CardFacePage/Content/Gallery/PerspectiveTuning/PerspectiveFovColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+tooltip_text = "视场角"
+min_value = 45.0
+max_value = 110.0
+step = 1.0
+value = 90.0
+
+[node name="ResponseSpeedColumn" type="VBoxContainer" parent="Layout/Pages/CardFacePage/Content/Gallery/PerspectiveTuning"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ResponseSpeedCaption" type="Label" parent="Layout/Pages/CardFacePage/Content/Gallery/PerspectiveTuning/ResponseSpeedColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "响应速度 16"
+horizontal_alignment = 1
+
+[node name="ResponseSpeedSlider" type="HSlider" parent="Layout/Pages/CardFacePage/Content/Gallery/PerspectiveTuning/ResponseSpeedColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+tooltip_text = "响应速度"
+min_value = 4.0
+max_value = 30.0
+step = 1.0
+value = 16.0
+
+[node name="PreviewFrame" type="AspectRatioContainer" parent="Layout/Pages/CardFacePage/Content/Gallery"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+ratio = 0.7159091
+stretch_mode = 2
+
+[node name="CardPreview" parent="Layout/Pages/CardFacePage/Content/Gallery/PreviewFrame" instance=ExtResource("2_card")]
+unique_name_in_owner = true
+layout_mode = 2
+drop_shadow = Color(0.018, 0.023, 0.034, 0.31)
+
+[node name="PreviewActions" type="HBoxContainer" parent="Layout/Pages/CardFacePage/Content/Gallery"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Hint" type="Label" parent="Layout/Pages/CardFacePage/Content/Gallery/PreviewActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StageHint"
+text = "移动鼠标或拖动卡面"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FullArtAction" type="Button" parent="Layout/Pages/CardFacePage/Content/Gallery/PreviewActions"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(220, 104)
+layout_mode = 2
+text = "$parallax.full_art.open"
+text_overrun_behavior = 3
+
+[node name="SampleChoices" type="PanelContainer" parent="Layout/Pages/CardFacePage"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SampleTray"
+
+[node name="Samples" type="HBoxContainer" parent="Layout/Pages/CardFacePage/SampleChoices"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SampleOne" type="Button" parent="Layout/Pages/CardFacePage/SampleChoices/Samples"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SampleButton"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_samples")
+text = "SWSHP SWSH012"
+text_overrun_behavior = 3
+
+[node name="SampleTwo" type="Button" parent="Layout/Pages/CardFacePage/SampleChoices/Samples"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SampleButton"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_samples")
+text = "SWSH45 60"
+text_overrun_behavior = 3
+
+[node name="SampleThree" type="Button" parent="Layout/Pages/CardFacePage/SampleChoices/Samples"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SampleButton"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_samples")
+text = "SWSHP SWSH127"
+text_overrun_behavior = 3
+
+[node name="PendingPage" type="VBoxContainer" parent="Layout/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 28
+
+[node name="PendingTitle" type="Label" parent="Layout/Pages/PendingPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_type_variation = &"PageTitle"
+text = "$main.nav.battle"
+vertical_alignment = 1
+
+[node name="PendingPanel" type="PanelContainer" parent="Layout/Pages/PendingPage"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PreviewStage"
+
+[node name="PendingMessage" type="Label" parent="Layout/Pages/PendingPage/PendingPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StageHint"
+text = "$main.battle.pending"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SettingsPage" parent="Layout/Pages" instance=ExtResource("7_settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CollectionBackpack" parent="Layout/Pages" instance=ExtResource("8_backpack")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="Navigation" type="PanelContainer" parent="Layout"]
+custom_minimum_size = Vector2(0, 152)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Items" type="HBoxContainer" parent="Layout/Navigation"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HomeTab" parent="Layout/Navigation/Items" instance=ExtResource("6_nav_tab")]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_navigation")
+button_pressed = true
+focus_neighbor_right = NodePath("../GalleryTab")
+
+[node name="GalleryTab" parent="Layout/Navigation/Items" instance=ExtResource("6_nav_tab")]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_navigation")
+focus_neighbor_left = NodePath("../HomeTab")
+focus_neighbor_right = NodePath("../CardFaceTab")
+
+[node name="CardFaceTab" parent="Layout/Navigation/Items" instance=ExtResource("6_nav_tab")]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_navigation")
+focus_neighbor_left = NodePath("../GalleryTab")
+focus_neighbor_right = NodePath("../BattleTab")
+
+[node name="BattleTab" parent="Layout/Navigation/Items" instance=ExtResource("6_nav_tab")]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_navigation")
+focus_neighbor_left = NodePath("../CardFaceTab")
+focus_neighbor_right = NodePath("../SettingsTab")
+
+[node name="SettingsTab" parent="Layout/Navigation/Items" instance=ExtResource("6_nav_tab")]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_navigation")
+focus_neighbor_left = NodePath("../BattleTab")
+
+[node name="PackOpeningScreen" parent="." instance=ExtResource("4_pack_opening")]
+unique_name_in_owner = true
+visible = false
+
+[node name="FullArtParallaxPrototype" parent="." instance=ExtResource("5_full_art")]
+unique_name_in_owner = true
+visible = false
+
+[connection signal="pressed" from="Layout/Pages/CardFacePage/Content/Gallery/PreviewActions/FullArtAction" to="." method="_open_full_art"]
+[connection signal="closed" from="PackOpeningScreen" to="." method="_return_to_page"]
+[connection signal="closed" from="FullArtParallaxPrototype" to="." method="_return_to_page"]

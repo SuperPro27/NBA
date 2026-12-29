@@ -1,0 +1,271 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://game/ui/components/hold_to_skip.gd" id="8_hold"]
+[ext_resource type="Script" path="res://game/ui/screens/openpack_opening.gd" id="1_screen"]
+[ext_resource type="Shader" path="res://assets/vfx/pack_opening/openpack_background.gdshader" id="2_background"]
+[ext_resource type="Script" path="res://game/ui/components/openpack_pouch.gd" id="3_pouch"]
+[ext_resource type="Shader" path="res://assets/vfx/pack_opening/openpack_carousel_bg.gdshader" id="4_picker_bg"]
+[ext_resource type="Theme" path="res://assets/ui/themes/openpack_theme.tres" id="5_theme"]
+[ext_resource type="PackedScene" path="res://game/ui/components/openpack_collection_view.tscn" id="6_album"]
+[ext_resource type="PackedScene" path="res://game/ui/components/openpack_batch_results.tscn" id="7_batch"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_background"]
+resource_local_to_scene = true
+shader = ExtResource("2_background")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_picker_bg"]
+resource_local_to_scene = true
+shader = ExtResource("4_picker_bg")
+
+[node name="OpenPackOpening" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_theme")
+script = ExtResource("1_screen")
+
+[node name="OpenPackBackground" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_background")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PickerBackdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_picker_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PackTearBackdrop" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="BatchResultsWash" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.92, 0.96, 0.97, 1.0)
+
+[node name="PackStage" type="Control" parent="."]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 0
+offset_left = 62.5
+offset_top = 192.0
+offset_right = 1062.5
+offset_bottom = 2388.0
+mouse_filter = 2
+
+[node name="PackInnerFoil" type="Control" parent="PackStage"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="OpenPackPouch" type="Control" parent="PackStage" node_paths=PackedStringArray("tear_backdrop", "inner_foil", "flying_strip")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_pouch")
+tear_backdrop = NodePath("../../PackTearBackdrop")
+inner_foil = NodePath("../PackInnerFoil")
+flying_strip = NodePath("../../PackFoilFlight")
+
+[node name="OpenPackCollectionView" parent="PackStage" instance=ExtResource("6_album")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="OpenPackBatchResults" parent="PackStage" instance=ExtResource("7_batch")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="PackSaveError" type="Label" parent="PackStage"]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+layout_mode = 1
+anchor_left = 0.059
+anchor_top = 0.13
+anchor_right = 0.941
+anchor_bottom = 0.25
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.10, 0.15, 1)
+theme_override_constants/outline_size = 7
+text = "$openpack.album.save_failed"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="PackFoilFlight" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PickerControls" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 62.5
+offset_right = 1062.5
+offset_bottom = 2388.0
+mouse_filter = 2
+
+[node name="PickerHint" type="Label" parent="PickerControls"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.04
+anchor_top = 0.24
+anchor_right = 0.96
+anchor_bottom = 0.24
+offset_top = -44.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.24, 0.35, 0.45, 1)
+theme_override_font_sizes/font_size = 46
+text = "$openpack.pick_hint"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="PickerSkip" type="Button" parent="PickerControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 124)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -124.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"PickerIconButton"
+tooltip_text = "$openpack.skip"
+icon_alignment = 1
+
+[node name="OpenBatch" type="Button" parent="PickerControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(252, 112)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -112.0
+offset_right = 252.0
+grow_vertical = 0
+theme_type_variation = &"PickerIconButton"
+theme_override_font_sizes/font_size = 37
+text = "$openpack.batch.open"
+
+[node name="BatchRevealControls" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+
+[node name="BatchPackPill" type="PanelContainer" parent="BatchRevealControls"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(184, 68)
+layout_mode = 1
+anchor_top = 0.082
+anchor_bottom = 0.082
+offset_right = 184.0
+mouse_filter = 2
+theme_type_variation = &"SampleTray"
+
+[node name="BatchPackLabel" type="Label" parent="BatchRevealControls/BatchPackPill"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "$openpack.batch.index"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BatchRevealSkip" type="Button" parent="BatchRevealControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 124)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -124.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"PickerIconButton"
+script = ExtResource("8_hold")
+tooltip_text = "$openpack.batch.skip"
+icon_alignment = 1
+
+[node name="PackHeader" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 62.5
+offset_top = 48.0
+offset_right = 1062.5
+offset_bottom = 168.0
+mouse_filter = 2
+
+[node name="PackBack" type="Button" parent="PackHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+text = "$openpack.back"
+icon_alignment = 1
+
+[node name="PackMusic" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"Music"
+
+[node name="PackRip" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"

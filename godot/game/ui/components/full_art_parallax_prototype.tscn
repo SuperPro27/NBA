@@ -1,0 +1,271 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/ui/components/full_art_parallax_prototype.gd" id="1_prototype"]
+[ext_resource type="Texture2D" path="res://assets/ui/atlases/ccg_control_symbols.png" id="2_symbols"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_placeholder"]
+atlas = ExtResource("2_symbols")
+region = Rect2(64, 0, 64, 64)
+filter_clip = true
+
+[node name="FullArtParallaxPrototype" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_prototype")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 62.5
+offset_top = 66.0
+offset_right = -62.5
+offset_bottom = -66.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="HBoxContainer" parent="Layout"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+
+[node name="PrototypeBack" type="Button" parent="Layout/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 104)
+layout_mode = 2
+text = "$openpack.back"
+
+[node name="PrototypeTitle" type="Label" parent="Layout/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PageTitle"
+text = "$parallax.full_art.title"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="HeaderSpacer" type="Control" parent="Layout/Header"]
+custom_minimum_size = Vector2(152, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PrototypeStage" type="PanelContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PreviewStage"
+
+[node name="StageLayout" type="VBoxContainer" parent="Layout/PrototypeStage"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="PrototypeCardView" type="TextureRect" parent="Layout/PrototypeStage/StageLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 13
+texture = SubResource("AtlasTexture_placeholder")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PrototypeDrag" type="Label" parent="Layout/PrototypeStage/StageLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_type_variation = &"StageHint"
+text = "$parallax.full_art.drag"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Tuning" type="PanelContainer" parent="Layout"]
+layout_mode = 2
+
+[node name="Parameters" type="GridContainer" parent="Layout/Tuning"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Yaw" type="VBoxContainer" parent="Layout/Tuning/Parameters"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="YawValue" type="Label" parent="Layout/Tuning/Parameters/Yaw"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "$parallax.full_art.yaw"
+text_overrun_behavior = 3
+
+[node name="YawSlider" type="HSlider" parent="Layout/Tuning/Parameters/Yaw"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+focus_mode = 2
+min_value = -180.0
+max_value = 180.0
+step = 0.1
+value = 0.0
+
+[node name="Pitch" type="VBoxContainer" parent="Layout/Tuning/Parameters"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="PitchValue" type="Label" parent="Layout/Tuning/Parameters/Pitch"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "$parallax.full_art.pitch"
+text_overrun_behavior = 3
+
+[node name="PitchSlider" type="HSlider" parent="Layout/Tuning/Parameters/Pitch"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+focus_mode = 2
+min_value = -25.0
+max_value = 25.0
+step = 0.1
+value = 0.0
+
+[node name="Depth" type="VBoxContainer" parent="Layout/Tuning/Parameters"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="DepthValue" type="Label" parent="Layout/Tuning/Parameters/Depth"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "$parallax.full_art.depth"
+text_overrun_behavior = 3
+
+[node name="DepthSlider" type="HSlider" parent="Layout/Tuning/Parameters/Depth"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+focus_mode = 2
+min_value = 0.0
+max_value = 4.0
+step = 0.01
+value = 3.0
+
+[node name="Contour" type="VBoxContainer" parent="Layout/Tuning/Parameters"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="ContourValue" type="Label" parent="Layout/Tuning/Parameters/Contour"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "$parallax.full_art.contour"
+text_overrun_behavior = 3
+
+[node name="ContourSlider" type="HSlider" parent="Layout/Tuning/Parameters/Contour"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+focus_mode = 2
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.23
+
+[node name="Background" type="VBoxContainer" parent="Layout/Tuning/Parameters"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="BackgroundValue" type="Label" parent="Layout/Tuning/Parameters/Background"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "$parallax.full_art.background"
+text_overrun_behavior = 3
+
+[node name="BackgroundSlider" type="HSlider" parent="Layout/Tuning/Parameters/Background"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+focus_mode = 2
+min_value = -0.16
+max_value = 0.0
+step = 0.001
+value = -0.1
+
+[node name="Subject" type="VBoxContainer" parent="Layout/Tuning/Parameters"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="SubjectValue" type="Label" parent="Layout/Tuning/Parameters/Subject"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "$parallax.full_art.subject"
+text_overrun_behavior = 3
+
+[node name="SubjectSlider" type="HSlider" parent="Layout/Tuning/Parameters/Subject"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+focus_mode = 2
+min_value = 0.0
+max_value = 0.12
+step = 0.001
+value = 0.055
+
+[node name="Foreground" type="VBoxContainer" parent="Layout/Tuning/Parameters"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="ForegroundValue" type="Label" parent="Layout/Tuning/Parameters/Foreground"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+text = "$parallax.full_art.foreground"
+text_overrun_behavior = 3
+
+[node name="ForegroundSlider" type="HSlider" parent="Layout/Tuning/Parameters/Foreground"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+focus_mode = 2
+min_value = -0.02
+max_value = 0.18
+step = 0.001
+value = 0.10
+
+[node name="PoseActions" type="HBoxContainer" parent="Layout/Tuning/Parameters"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_constants/separation = 10
+
+[node name="PrototypeRecenter" type="Button" parent="Layout/Tuning/Parameters/PoseActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "$parallax.full_art.recenter"
+text_overrun_behavior = 3
+
+[node name="PrototypeReset" type="Button" parent="Layout/Tuning/Parameters/PoseActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "$parallax.full_art.reset"
+text_overrun_behavior = 3

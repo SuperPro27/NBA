@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="NBA CCG" Manufacturer="CCG" Version="$(var.ProductVersion)" Language="2052"
+           Scope="perMachine" InstallerVersion="500" Compressed="yes"
+           UpgradeCode="{2C588388-5E82-4425-B4F8-92F6A3514D94}">
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="InstallFolder" Name="NBA CCG">
+        <Component Id="GameExecutable" Guid="*">
+          <File Id="GameExe" Source="$(var.PayloadDir)/ccg.exe" KeyPath="yes">
+            <Shortcut Id="StartCCG" Directory="ProgramMenuFolder" Name="NBA CCG"
+                      Advertise="yes" WorkingDirectory="InstallFolder" />
+          </File>
+        </Component>
+        <Component Id="ResourcePack" Guid="*">
+          <File Id="GamePck" Source="$(var.PayloadDir)/ccg.pck" KeyPath="yes" />
+        </Component>
+        <Component Id="ThirdPartyNotices" Guid="*">
+          <File Id="LicenseFile" Source="$(var.PayloadDir)/THIRD_PARTY_NOTICES.txt" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="CCG" Title="NBA CCG">
+      <ComponentRef Id="GameExecutable" />
+      <ComponentRef Id="ResourcePack" />
+      <ComponentRef Id="ThirdPartyNotices" />
+    </Feature>
+  </Package>
+</Wix>

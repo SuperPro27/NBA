@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="720" viewBox="0 352 776 720">
+  <defs>
+    <linearGradient id="temple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#c3958b"/>
+      <stop offset=".16" stop-color="#dba89b"/>
+      <stop offset=".32" stop-color="#dfac9e"/>
+      <stop offset=".54" stop-color="#dca694"/>
+      <stop offset=".70" stop-color="#df9f90"/>
+      <stop offset=".82" stop-color="#dfad9f"/>
+      <stop offset="1" stop-color="#dfae9d"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0%" x2="100%" y1="0%" y2="0%">
+      <stop stop-color="#481216"/>
+      <stop offset=".28" stop-color="#591d19"/>
+      <stop offset=".55" stop-color="#70241f"/>
+      <stop offset=".77" stop-color="#752622"/>
+      <stop offset=".96" stop-color="#6e231f"/>
+    </linearGradient>
+  </defs>
+  <!-- Clean plate under the right forelock. Keep the eye and eyebrow
+       on the head, including the outermost lash hidden behind the lock. -->
+  <path fill="url(#temple)" d="M624 361 L637 366
+    Q644 423 648 455 Q660 512 677 537 L686 545
+    L670 544 Q645 525 636 464 L633 445 Q626 413 624 361 Z"/>
+  <path fill="#174251" d="M624 358 L635 358 L638 369 L632 364 L633 370 Z"/>
+  <path fill="#192421" d="M618 408 Q642 423 655 438 Q643 427 616 410 Z"/>
+  <path fill="#1a1714" d="M629 446.8 Q642 453 655 454.2 Q649 456 644 455.4
+    L651 460.5 L642 458.2 Q637 457 628 460 Z"/>
+  <path fill="#966448" d="M663 546 L677 538 L685 545 L671 551 Z"/>
+  <path fill="none" stroke="#491d14" stroke-width="1.3" d="M665 545 Q672 542 677 538"/>
+  <!-- Continue the cheek and collarbone behind the short locks. -->
+  <path fill="#b97664" d="M417 396 Q427 398 440 394 L446 442 L416 445 Z"/>
+  <path fill="#dcae99" d="M728 637 Q746 631 748 613 L765 624 L750 667 H720 Z"/>
+  <path fill="#d5a593" d="M730 635 Q746 630 748 612 L766 621 L755 630 Z"/>
+  <!-- Continue the outer seam and velvet past the curtain into the overscan. -->
+  <path fill="#b97664" d="M74 722 H111 V765 H74 Z"/>
+  <path fill="url(#dress)" stroke="#351014" stroke-width="1.5"
+    d="M5 717 Q72 716 109 749 L132 1067 H5 Z"/>
+  <path fill="none" stroke="#470c0c" stroke-width="1.3"
+    d="M92 743 Q66 801 75 841 M106 849 Q73 909 72 947"/>
+  <path fill="#521114" d="M45 867 Q71 903 56 930 Q62 896 45 867
+    M44 958 Q72 967 126 985 Q82 976 44 958"/>
+  <path d="M20 1059 C7 926 38 846 99 729" fill="none" stroke="#290e0d" stroke-width="3.6"/>
+</svg>

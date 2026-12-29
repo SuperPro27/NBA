@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="844" height="1209" viewBox="0 0 844 1209">
+  <!-- Texture data in overscan coordinates. R: actor. G: edge clearance.
+       B: wider reveal for large displacements in the free-turn viewer. -->
+  <defs>
+    <path id="actor" d="M274.1 101.2
+ C265.5 139 271 182 280.7 207.5 Q310 186 332.8 176.8
+ Q336.5 143 343.5 113.3 Q392 154 413.7 212.5
+ L430.8 180 434.6 251 447.5 245 444 271 474.3 245.5
+ L463 284 486 272 464 319
+ C492 281 542 268 604 270.4
+ Q542 369 450 383.8 Q442 399 429.5 418
+ L410.6 428 Q399 447 379 451 Q365 454 341 430
+ L341.8 444 333.8 434 323.8 450 320.5 436 303 454 302.3 422
+ L275.4 437 282.5 419 258.5 424 263 419 Q251 419 240.5 437
+ Q304 497 310.4 521.6 Q311 531.5 304 536.8 Q302.5 543 294.7 544.2
+ Q278.5 554.2 272.5 536.6 Q274 513 206.6 452 Q178 423 206.5 409
+ L192.7 400 Q151.5 415 129 410.8 Q120 405 124.4 392.3
+ C124 379 134 376 145.5 382 Q152 383 162 378.5
+ Q155 371 163 364 L179.5 348 Q165 342 170.8 319 Q170 300 198.8 267.6
+ L161 258.5 193 251 L153 221 207.3 230 Q192 215 184.5 173.4
+ L217.9 195 Q223 146 248 116 L250.2 132 Z"/>
+    <path id="city" d="M154 300
+ Q170 278 180 265 L153 259 174 246 139 213 195 221
+ C192 204 177 184 181 168 Q196 167 212 178
+ Q219 146 244 116 Q253 110 264 107 L281 88
+ C279 109 279 152 290 186 Q318 180 327 166
+ Q331 149 337 107 Q381 131 410 198
+ L435 169 444 231 456 230 460 244 487 226 482 263 504 255 485 302
+ C521 280 559 260 616 264
+ Q587 333 462 395 Q435 427 404 449
+ Q369 466 340 450 Q300 466 268 438 Q312 485 320 535
+ Q311 559 270 552 Q233 490 204 462 Q182 444 181 410
+ Q94 439 121 374 Q153 356 157 335 Z"/>
+  </defs>
+  <rect width="844" height="1209" fill="#000"/>
+  <g transform="translate(55 92)" stroke-linejoin="round">
+    <use xlink:href="#city" stroke="#00000a" stroke-width="55" fill="#00f"/>
+    <use xlink:href="#city" stroke="#00001f" stroke-width="46" fill="#00f"/>
+    <use xlink:href="#city" stroke="#00003a" stroke-width="38" fill="#00f"/>
+    <use xlink:href="#city" stroke="#000051" stroke-width="32" fill="#00f"/>
+    <use xlink:href="#city" stroke="#00006c" stroke-width="26" fill="#00f"/>
+    <use xlink:href="#city" stroke="#000084" stroke-width="21" fill="#00f"/>
+    <use xlink:href="#city" stroke="#000099" stroke-width="17" fill="#00f"/>
+    <use xlink:href="#city" stroke="#0000af" stroke-width="13" fill="#00f"/>
+    <use xlink:href="#city" stroke="#0000c7" stroke-width="9" fill="#00f"/>
+    <use xlink:href="#city" stroke="#0000d9" stroke-width="6" fill="#00f"/>
+    <use xlink:href="#city" stroke="#0000e5" stroke-width="4" fill="#00f"/>
+    <use xlink:href="#city" stroke="#0000f2" stroke-width="2" fill="#00f"/>
+    <use xlink:href="#actor" stroke="#0006ff" stroke-width="23" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#0022ff" stroke-width="20" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#0040ff" stroke-width="18" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#0063ff" stroke-width="16" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#0089ff" stroke-width="14" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#00aeff" stroke-width="12" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#00cfff" stroke-width="10" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#00e9ff" stroke-width="8" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#00f9ff" stroke-width="6" fill="#0ff"/>
+    <use xlink:href="#actor" stroke="#00ffff" stroke-width="4" fill="#0ff"/>
+    <use xlink:href="#actor" fill="#fff"/>
+  </g>
+</svg>
